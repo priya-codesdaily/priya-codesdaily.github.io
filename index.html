@@ -3,730 +3,806 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ANSHU.OS — Anshu Priya</title>
-<meta name="description" content="Anshu Priya — software developer. An interactive portfolio.">
+<title>Anshu Priya — Software Engineer &amp; Full-Stack Developer</title>
+<meta name="description" content="Anshu Priya — Software Engineer & Full-Stack Developer. Engineering purposeful mobile and full-stack systems in AgriTech, Personal Safety, and FinTech.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --black:#0A0A0A; --near-black:#141414;
-    --cream:#F6F6F3; --cream-deep:#EAEAE6;
-    --white:#FFFFFF; --white-off:#FAFAFA;
-    --gray:#8A8A87; --gray-line:rgba(20,20,20,.12); --gray-line-onblack:rgba(255,255,255,.14);
-    --red:#7A6FE0;
-    --ink:#111110; --ink-cream:#F6F6F3;
-    --serif:'DM Serif Display', serif; --sans:'Inter', sans-serif; --mono:'IBM Plex Mono', monospace;
-    --ease:cubic-bezier(.22,1,.36,1);
+    --bg:#FFFFFF; --bg-soft:#F8F9FA; --card:#F3F4F6;
+    --ink:#111827; --ink-soft:#6B7280; --ink-faint:#9CA3AF;
+    --line:#E5E7EB; --line-soft:#EEF0F2;
+    --accent:#2563EB; --accent-deep:#1D4ED8; --accent-soft:#EBF1FE;
+    --success:#16A34A; --success-soft:#E9F8EF;
+    --danger:#DC2626; --danger-soft:#FCEAEA;
+    --warn:#D97706; --warn-soft:#FDF2E3;
+    --sans:'Inter', sans-serif; --mono:'IBM Plex Mono', monospace;
+    --maxw:1120px; --ease:cubic-bezier(.22,1,.36,1);
   }
   *{box-sizing:border-box;}
-  html,body{height:100%; overflow:hidden;}
-  body{margin:0; background:var(--black); color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:.01ms !important; transition-duration:.01ms !important;} }
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;}
+  body.case-open{overflow:hidden;}
   img{display:block; max-width:100%;}
   a{color:inherit;} button{font-family:inherit; cursor:pointer;}
-  h1,h2,h3{font-family:var(--serif); font-weight:400; margin:0;}
+  h1,h2,h3,h4{margin:0; font-weight:800; letter-spacing:-0.02em;}
   p{margin:0;} ul{margin:0; padding:0; list-style:none;}
-  @media (prefers-reduced-motion: reduce){ *{transition-duration:.01ms !important; animation-duration:.01ms !important;} }
-  a:focus-visible, button:focus-visible{outline:2px solid var(--red); outline-offset:3px;}
-  ::selection{background:var(--red); color:#fff;}
-
-  .dot{width:9px; height:9px; border-radius:50%; background:var(--red); display:inline-block; flex-shrink:0;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 32px;}
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+  .skip-link{position:absolute; left:-999px; top:0; background:var(--accent); color:#fff; padding:10px 16px; z-index:400; border-radius:0 0 6px 0;}
+  .skip-link:focus{left:0;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px;}
   .mono{font-family:var(--mono);}
+  section{padding:88px 0;}
+  @media (max-width:820px){ section{padding:56px 0;} }
+  .divider{border:none; border-top:1px solid var(--line); margin:0;}
+  .soft-section{background:var(--bg-soft);}
 
-  /* ============ WORLD SYSTEM ============ */
-  .world{
-    position:fixed; inset:0; opacity:0; visibility:hidden; pointer-events:none;
-    transform:perspective(1600px) rotateY(-7deg) scale(.94); transform-origin:center;
-    transition:opacity .65s var(--ease), transform .65s var(--ease), visibility .65s;
-    overflow-y:auto; -webkit-overflow-scrolling:touch;
+  .eyebrow{font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:14px; display:block;}
+  .section-title{font-size:clamp(26px,3.6vw,36px); margin-bottom:12px;}
+  .section-sub{color:var(--ink-soft); font-size:16px; max-width:560px;}
+  .section-head{margin-bottom:44px;}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s var(--ease), transform .6s var(--ease);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  .btn{font-family:var(--sans); font-size:14px; font-weight:700; padding:11px 22px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:all .2s var(--ease); border:1px solid transparent;}
+  .btn-primary{background:var(--accent); color:#fff;}
+  .btn-primary:hover{background:var(--accent-deep); transform:translateY(-1px); box-shadow:0 6px 16px rgba(37,99,235,.25);}
+  .btn-ghost{background:#fff; color:var(--ink); border-color:var(--line);}
+  .btn-ghost:hover{border-color:var(--ink); background:var(--card);}
+  .btn-sm{font-size:13px; padding:9px 16px; border-radius:6px;}
+
+  /* ---------- HEADER / NAV ---------- */
+  header.nav{position:sticky; top:0; z-index:100; background:rgba(255,255,255,.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:var(--maxw); margin:0 auto; padding:16px 32px; display:flex; align-items:center; justify-content:space-between;}
+  @media (max-width:640px){ .nav-inner{padding:14px 20px;} }
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink);}
+  .brand-badge{width:32px; height:32px; border-radius:8px; background:var(--accent); color:#fff; font-family:var(--mono); font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .brand-name{font-weight:800; font-size:16px;}
+  .nav-links{display:flex; align-items:center; gap:30px;}
+  .nav-links a{text-decoration:none; font-size:14px; font-weight:600; color:var(--ink-soft); transition:color .2s var(--ease);}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-toggle{display:none; background:none; border:1px solid var(--line); border-radius:6px; padding:8px 10px;}
+  .nav-toggle svg{width:18px; height:18px;}
+  @media (max-width:820px){
+    .nav-links{position:absolute; top:100%; left:0; right:0; background:#fff; flex-direction:column; align-items:flex-start; gap:0; border-bottom:1px solid var(--line); max-height:0; overflow:hidden; transition:max-height .3s var(--ease); box-shadow:0 12px 24px rgba(0,0,0,.06);}
+    .nav-links.open{max-height:320px;}
+    .nav-links a{display:block; padding:16px 20px; border-bottom:1px solid var(--line-soft); width:100%;}
+    .nav-links .btn{margin:14px 20px 20px;}
+    .nav-toggle{display:inline-flex; align-items:center; justify-content:center;}
+    .header-cta.desktop{display:none;}
   }
-  .world.active{opacity:1; visibility:visible; pointer-events:auto; transform:perspective(1600px) rotateY(0) scale(1); z-index:10;}
-  .world-inner{max-width:1000px; margin:0 auto; padding:64px 32px 90px; min-height:100%; display:flex; flex-direction:column;}
-  @media (max-width:640px){ .world-inner{padding:44px 20px 70px;} }
-  .world-black{background:var(--black); color:var(--cream);}
-  .world-cream{background:var(--cream); color:var(--ink);}
-  .world-white{background:var(--white-off); color:var(--ink);}
 
-  .top-corner{position:fixed; top:20px; left:24px; z-index:60; font-family:var(--mono); font-size:13px; font-weight:600; letter-spacing:.06em; text-decoration:none; display:flex; align-items:center; gap:8px; opacity:0; pointer-events:none; transition:opacity .5s var(--ease);}
-  body.booted .top-corner{opacity:1; pointer-events:auto;}
-  .top-corner.on-black{color:var(--cream);}
-  .top-corner.on-light{color:var(--ink);}
-  .menu-toggle{position:fixed; top:18px; right:24px; z-index:60; background:none; border:1px solid; border-radius:20px; padding:8px 16px; font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.08em; display:flex; align-items:center; gap:8px; opacity:0; pointer-events:none; transition:opacity .5s var(--ease), background .2s var(--ease);}
-  body.booted .menu-toggle{opacity:1; pointer-events:auto;}
-  .menu-toggle.on-black{color:var(--cream); border-color:var(--gray-line-onblack);}
-  .menu-toggle.on-light{color:var(--ink); border-color:var(--gray-line);}
-  .menu-toggle:hover{background:var(--red); color:#fff !important; border-color:var(--red) !important;}
+  /* ---------- HERO ---------- */
+  .hero{padding:88px 0 70px;}
+  @media (max-width:820px){ .hero{padding:52px 0 44px;} }
+  .hero-eyebrow{font-family:var(--mono); font-size:13px; font-weight:600; color:var(--accent); letter-spacing:.04em; margin-bottom:18px;}
+  .hero h1{font-size:clamp(36px,5.6vw,58px); line-height:1.05; margin-bottom:20px; max-width:820px;}
+  .hero-sub{font-size:clamp(16px,2vw,19px); color:var(--ink-soft); max-width:640px; margin-bottom:36px; line-height:1.6;}
+  .hero-metas{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:36px;}
+  .meta-chip{display:flex; align-items:center; gap:8px; background:var(--card); border-radius:8px; padding:10px 16px; font-size:13.5px; font-weight:600;}
+  .meta-chip .mono-part{font-family:var(--mono); color:var(--ink-soft); font-weight:500;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
 
-  .eyebrow{font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; margin-bottom:18px; display:block; color:var(--gray);}
-  .back-link{font-family:var(--mono); font-size:12.5px; font-weight:600; letter-spacing:.04em; background:none; border:none; display:inline-flex; align-items:center; gap:8px; margin-bottom:36px; opacity:.75; transition:opacity .2s var(--ease);}
-  .back-link:hover{opacity:1;}
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:900px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{background:#fff; border:1px solid var(--line); border-radius:14px; padding:0; overflow:hidden; transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease); display:flex; flex-direction:column;}
+  .proj-card:hover{transform:translateY(-5px); box-shadow:0 20px 40px rgba(17,24,39,.08); border-color:var(--accent);}
+  .proj-card-top{padding:26px 26px 0;}
+  .proj-num{font-family:var(--mono); font-size:12px; color:var(--ink-faint); margin-bottom:10px;}
+  .proj-emoji{font-size:26px; margin-bottom:14px;}
+  .proj-name{font-size:21px; margin-bottom:8px;}
+  .proj-tagline{font-size:13.5px; color:var(--ink-soft); line-height:1.6; margin-bottom:16px;}
+  .proj-stack-row{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px;}
+  .proj-stack-pill{font-family:var(--mono); font-size:10.5px; padding:4px 9px; border-radius:4px; background:var(--card); color:var(--ink-soft);}
+  .proj-card-bottom{margin-top:auto; padding:18px 26px; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center;}
+  .proj-case-link{font-size:13px; font-weight:700; color:var(--accent); background:none; border:none; padding:0; display:flex; align-items:center; gap:6px;}
+  .proj-gh-link{font-size:12.5px; color:var(--ink-faint); text-decoration:none; font-weight:600;}
+  .proj-gh-link:hover{color:var(--ink);}
 
-  /* ============ 00 — ENTRY ============ */
-  #world-entry{background:var(--black); color:var(--cream); z-index:100; transform:none; transition:opacity .9s var(--ease), transform .9s var(--ease);}
-  #world-entry.active{transform:none;}
-  body.booted #world-entry{opacity:0; visibility:hidden; pointer-events:none; transform:scale(1.06);}
-  .entry-inner{height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px;}
-  .entry-name{font-family:var(--mono); font-size:12px; letter-spacing:.22em; text-transform:uppercase; opacity:.7; margin-bottom:10px;}
-  .entry-role{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; opacity:.5; margin-bottom:50px;}
-  .entry-tagline{font-family:var(--sans); font-weight:800; font-size:clamp(24px,4.6vw,44px); line-height:1.18; max-width:640px; letter-spacing:-.01em; margin-bottom:52px;}
-  .entry-enter{font-family:var(--mono); font-size:13px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; background:none; border:1px solid rgba(243,235,220,.4); color:var(--cream); padding:15px 34px; border-radius:30px; transition:background .25s var(--ease), border-color .25s var(--ease);}
-  .entry-enter:hover{background:var(--red); border-color:var(--red); color:#fff;}
-  .entry-dot{margin-top:56px;}
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:820px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-col{background:#fff; border:1px solid var(--line); border-radius:12px; padding:26px;}
+  .skill-col-title{font-size:14px; font-weight:800; margin-bottom:16px; display:flex; align-items:center; gap:10px;}
+  .skill-col-title .dot{width:8px; height:8px; border-radius:50%; background:var(--accent); flex-shrink:0;}
+  .skill-list{display:flex; flex-wrap:wrap; gap:8px;}
+  .skill-tag{font-family:var(--mono); font-size:12px; padding:6px 12px; border-radius:6px; background:var(--card); color:var(--ink);}
+  .skill-honesty{margin-top:36px; background:var(--accent-soft); border-radius:10px; padding:20px 24px; font-size:14px; color:var(--ink); max-width:720px; line-height:1.7;}
+  .skill-honesty b{color:var(--accent-deep);}
 
-  /* ============ 01 — HOME ============ */
-  #world-home{background:var(--white-off); color:var(--ink);}
-  .home-inner{height:100%; min-height:100%; display:flex; flex-direction:column; justify-content:center; padding:100px 40px; max-width:1040px; margin:0 auto;}
-  @media (max-width:640px){ .home-inner{padding:90px 22px 50px;} }
-  .home-role{font-family:var(--mono); font-size:12.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--gray); margin-bottom:16px;}
-  .home-name{font-family:var(--sans); font-weight:900; font-size:clamp(44px,8vw,88px); line-height:.95; letter-spacing:-.02em; margin-bottom:26px;}
-  .home-tagline{font-size:clamp(16px,1.8vw,19px); color:var(--gray); max-width:460px; margin-bottom:14px; line-height:1.6;}
-  .home-dot-row{display:flex; align-items:center; gap:10px; margin-bottom:52px;}
-  .home-objects{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
-  @media (max-width:700px){ .home-objects{grid-template-columns:1fr;} }
-  .home-obj{
-    background:var(--black); color:var(--cream); border-radius:12px; padding:30px 26px; text-align:left;
-    border:none; transition:transform .4s var(--ease), box-shadow .4s var(--ease);
-    box-shadow:0 10px 26px rgba(0,0,0,.14);
-  }
-  .home-obj:hover{transform:translateY(-8px) rotate(-.6deg); box-shadow:0 20px 40px rgba(0,0,0,.22);}
-  .home-obj:nth-child(2){background:var(--cream-deep); color:var(--ink);}
-  .home-obj:nth-child(3){background:var(--red); color:#fff;}
-  .home-obj-label{font-family:var(--mono); font-size:11px; letter-spacing:.14em; opacity:.7; margin-bottom:10px;}
-  .home-obj-title{font-family:var(--serif); font-size:26px; margin-bottom:8px;}
-  .home-obj-desc{font-size:13px; opacity:.85; line-height:1.5;}
+  /* ---------- EXPERIENCE ---------- */
+  .exp-timeline{display:flex; flex-direction:column; gap:0;}
+  .exp-item{padding:30px 0; border-bottom:1px solid var(--line); display:grid; grid-template-columns:220px 1fr; gap:32px;}
+  .exp-item:last-child{border-bottom:none;}
+  @media (max-width:700px){ .exp-item{grid-template-columns:1fr; gap:10px;} }
+  .exp-date{font-family:var(--mono); font-size:13px; color:var(--ink-faint); font-weight:600;}
+  .exp-current{display:inline-block; font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:.06em; background:var(--success-soft); color:var(--success); padding:3px 9px; border-radius:20px; margin-top:8px; text-transform:uppercase;}
+  .exp-role{font-size:19px; font-weight:800; margin-bottom:4px;}
+  .exp-org{font-size:14.5px; color:var(--ink-soft); margin-bottom:14px; font-weight:600;}
+  .exp-org a{color:var(--accent); text-decoration:none;}
+  .exp-org a:hover{text-decoration:underline;}
+  .exp-desc{font-size:14px; color:var(--ink-soft); line-height:1.5; margin-bottom:6px; max-width:600px;}
+  .exp-desc b{color:var(--ink);}
+  .exp-course{margin-top:14px; font-size:13px; color:var(--ink-soft); line-height:1.7; background:var(--bg-soft); border-radius:8px; padding:14px 16px; max-width:600px;}
 
-  /* ============ RADIAL MENU ============ */
-  .radial-overlay{position:fixed; inset:0; z-index:200; background:rgba(10,10,10,.92); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .4s var(--ease), visibility .4s var(--ease); display:flex; align-items:center; justify-content:center;}
-  .radial-overlay.open{opacity:1; visibility:visible; pointer-events:auto;}
-  .radial-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:36px 56px; align-items:center; justify-items:center; text-align:center;}
-  @media (max-width:600px){ .radial-grid{grid-template-columns:1fr; gap:22px;} }
-  .radial-item{font-family:var(--mono); font-size:14px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--cream); background:none; border:1px solid rgba(243,235,220,.25); padding:16px 26px; border-radius:30px; transition:background .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease);}
-  .radial-item:hover{background:var(--red); border-color:var(--red); transform:translateY(-2px);}
-  .radial-center{font-family:var(--serif); font-size:22px; color:var(--red);}
-  .radial-close{position:absolute; top:24px; right:28px; background:none; border:1px solid rgba(243,235,220,.3); color:var(--cream); border-radius:50%; width:38px; height:38px;}
+  /* ---------- CREDENTIALS ---------- */
+  .cred-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:700px){ .cred-grid{grid-template-columns:1fr;} }
+  .cred-card{background:#fff; border:1px solid var(--line); border-radius:12px; padding:26px; transition:border-color .2s var(--ease), transform .2s var(--ease);}
+  .cred-card:hover{border-color:var(--accent); transform:translateY(-3px);}
+  .cred-badge{width:44px; height:44px; border-radius:10px; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:16px;}
+  .cred-title{font-size:16.5px; font-weight:800; margin-bottom:4px;}
+  .cred-meta{font-family:var(--mono); font-size:12px; color:var(--ink-faint); margin-bottom:16px;}
+  .cred-skills-label{font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:8px;}
+  .cred-skills{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px;}
+  .cred-skill{font-size:12px; color:var(--ink-soft); background:var(--card); padding:4px 10px; border-radius:12px;}
+  .cred-view{font-size:13px; font-weight:700; color:var(--accent); text-decoration:none; display:inline-flex; align-items:center; gap:6px;}
+  .cred-view:hover{text-decoration:underline;}
 
-  /* ============ WORK WORLD ============ */
-  #world-work{background:var(--near-black); color:var(--cream);}
-  .work-title{font-family:var(--sans); font-weight:900; font-size:clamp(30px,5vw,52px); margin-bottom:8px; letter-spacing:-.01em;}
-  .work-sub{color:var(--gray); font-size:15px; max-width:460px; margin-bottom:48px;}
-  .work-objects{display:flex; flex-direction:column; gap:20px;}
-  .work-obj{
-    background:rgba(243,235,220,.04); border:1px solid rgba(243,235,220,.12); border-radius:14px; padding:32px;
-    display:grid; grid-template-columns:110px 1fr auto; gap:26px; align-items:center; text-align:left;
-    transition:background .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease); width:100%;
-  }
-  .work-obj:hover{background:rgba(243,235,220,.08); border-color:rgba(214,72,60,.5); transform:translateX(6px);}
-  @media (max-width:640px){ .work-obj{grid-template-columns:1fr; text-align:left;} }
-  .work-obj-num{font-family:var(--mono); font-size:34px; color:rgba(243,235,220,.25);}
-  .work-obj-name{font-family:var(--serif); font-size:28px; color:var(--cream); margin-bottom:6px;}
-  .work-obj-tag{font-family:var(--mono); font-size:11.5px; color:var(--red); letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px;}
-  .work-obj-desc{font-size:13.5px; color:var(--gray); line-height:1.5;}
-  .work-obj-cue{font-family:var(--mono); font-size:12px; color:var(--gray);}
+  /* ---------- ABOUT ---------- */
+  .about-box{background:var(--card); border-radius:16px; padding:48px; max-width:820px;}
+  @media (max-width:640px){ .about-box{padding:30px 24px;} }
+  .about-box p{font-size:17px; color:var(--ink); line-height:1.8; margin-bottom:18px;}
+  .about-box p:last-child{margin-bottom:0;}
+  .about-box .goal-line{font-weight:700;}
+  .about-box .goal-line .accent{color:var(--accent);}
 
-  /* ============ PROJECT SUB-STATE STEPPER (shared) ============ */
-  .stage-bar{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:44px;}
-  .stage-btn{font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; padding:9px 16px; border-radius:20px; border:1px solid; background:none; transition:background .2s var(--ease), color .2s var(--ease);}
-  .stage-panel{display:none;}
-  .stage-panel.active{display:block; animation:stagein .5s var(--ease);}
-  @keyframes stagein{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); color:#fff; padding:64px 0 32px;}
+  .foot-top{display:flex; justify-content:space-between; align-items:flex-start; gap:40px; flex-wrap:wrap; margin-bottom:48px;}
+  .foot-headline{font-size:clamp(26px,4vw,38px); max-width:480px; margin-bottom:8px; color:#fff;}
+  .foot-sub{color:#9CA3AF; font-size:15px; max-width:420px;}
+  .foot-links{display:flex; flex-direction:column; gap:12px; align-items:flex-start;}
+  .foot-link-row{display:flex; align-items:center; gap:10px;}
+  .foot-link{text-decoration:none; color:#fff; font-weight:600; font-size:15px; border-bottom:1px solid rgba(255,255,255,.2); padding-bottom:2px; transition:border-color .2s var(--ease), color .2s var(--ease);}
+  .foot-link:hover{color:var(--accent); border-color:var(--accent);}
+  .copy-btn{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); color:#9CA3AF; border-radius:6px; padding:4px 10px; font-family:var(--mono); font-size:11px; transition:background .2s var(--ease), color .2s var(--ease);}
+  .copy-btn:hover{background:rgba(255,255,255,.15); color:#fff;}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1); padding-top:24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-family:var(--mono); font-size:12px; color:#6B7280;}
 
-  /* ---- AgroPredict (cream) ---- */
-  #world-agropredict{background:var(--cream); color:var(--ink);}
-  .agro-num{font-family:var(--mono); font-size:14px; color:var(--gray); margin-bottom:6px;}
-  .agro-title{font-family:var(--sans); font-weight:900; font-size:clamp(32px,6vw,58px); letter-spacing:-.02em; line-height:1; margin-bottom:6px;}
-  .agro-sub{font-family:var(--serif); font-style:italic; font-size:20px; color:var(--red); margin-bottom:40px;}
-  .stage-btn.agro{border-color:rgba(17,17,16,.18); color:var(--ink);}
-  .stage-btn.agro.on{background:var(--ink); color:var(--cream); border-color:var(--ink);}
-  .agro-father{max-width:230px; margin-bottom:24px;}
-  .agro-father-frame{aspect-ratio:3/4; border-radius:8px; overflow:hidden; background:var(--cream-deep); border:1px solid rgba(17,17,16,.12);}
-  .agro-father-frame img{width:100%; height:100%; object-fit:cover;}
-  .field-photo-row{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:20px 0;}
-  @media (max-width:700px){ .field-photo-row{grid-template-columns:repeat(2,1fr);} }
-  .field-photo{border-radius:8px; overflow:hidden; aspect-ratio:4/3; background:var(--cream-deep); border:1px solid rgba(17,17,16,.12); position:relative;}
-  .field-photo img{width:100%; height:100%; object-fit:cover;}
-  .field-photo-loc{position:absolute; bottom:6px; left:6px; font-family:var(--mono); font-size:9.5px; background:rgba(243,235,220,.92); padding:2px 7px; border-radius:3px; letter-spacing:.05em;}
-  .app-shot-row{display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin:20px 0;}
-  @media (max-width:700px){ .app-shot-row{grid-template-columns:repeat(3,1fr);} }
-  .app-shot{border-radius:8px; overflow:hidden; aspect-ratio:9/16; background:var(--white); border:1px solid rgba(17,17,16,.12);}
-  .app-shot img{width:100%; height:100%; object-fit:cover;}
-  .arch-box{font-family:var(--mono); font-size:13.5px; background:var(--white); border:1px solid rgba(17,17,16,.14); border-radius:8px; padding:20px 22px; line-height:2; white-space:pre-wrap; display:inline-block;}
-  .ph-fallback{font-family:var(--mono); font-size:10px; text-align:center; padding:8px; display:block; color:var(--gray);}
+  /* ============================================================
+     CASE STUDY FULL-PAGE VIEW
+  =============================================================== */
+  .case-view{position:fixed; inset:0; z-index:300; background:#fff; opacity:0; visibility:hidden; pointer-events:none; overflow-y:auto; transform:translateY(20px); transition:opacity .4s var(--ease), transform .4s var(--ease), visibility .4s;}
+  .case-view.open{opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0);}
+  .case-bar{position:sticky; top:0; z-index:5; background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:16px 0;}
+  .case-bar-inner{max-width:var(--maxw); margin:0 auto; padding:0 32px; display:flex; justify-content:space-between; align-items:center;}
+  @media (max-width:640px){ .case-bar-inner{padding:0 20px;} }
+  .case-back{font-family:var(--sans); font-size:13.5px; font-weight:700; color:var(--ink-soft); background:none; border:none; display:flex; align-items:center; gap:8px; transition:color .2s var(--ease);}
+  .case-back:hover{color:var(--accent);}
+  .case-content{max-width:820px; margin:0 auto; padding:56px 32px 120px;}
+  @media (max-width:640px){ .case-content{padding:36px 20px 80px;} }
 
-  /* ---- REPSHIELD (black) ---- */
-  #world-repshield{background:var(--black); color:var(--cream);}
-  .rep-num{font-family:var(--mono); font-size:14px; color:rgba(243,235,220,.4); margin-bottom:6px;}
-  .rep-title{font-family:var(--sans); font-weight:900; font-size:clamp(32px,6vw,58px); letter-spacing:-.02em; line-height:1; margin-bottom:6px;}
-  .rep-sub{font-family:var(--serif); font-style:italic; font-size:20px; color:var(--red); margin-bottom:44px;}
-  .stack-deck{position:relative; height:280px; margin-bottom:20px; display:flex; align-items:center; justify-content:center;}
-  .stack-item{position:absolute; width:130px; aspect-ratio:9/16; border-radius:8px; overflow:hidden; border:1px solid rgba(243,235,220,.25); box-shadow:0 12px 28px rgba(0,0,0,.4); transition:transform .6s var(--ease); background:var(--near-black);}
-  .stack-item img{width:100%; height:100%; object-fit:cover;}
-  .stack-deck.spread .stack-item{position:relative;}
-  .spread-row{display:none; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:20px;}
-  .spread-row.active{display:flex;}
-  .spread-row .stack-item-flat{width:120px; aspect-ratio:9/16; border-radius:8px; overflow:hidden; border:1px solid rgba(243,235,220,.2); background:var(--near-black);}
-  .spread-row .stack-item-flat img{width:100%; height:100%; object-fit:cover;}
-  .spread-toggle{font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.06em; background:none; border:1px solid rgba(243,235,220,.3); color:var(--cream); padding:10px 20px; border-radius:20px; margin-bottom:36px; transition:background .2s var(--ease);}
-  .spread-toggle:hover{background:var(--red); border-color:var(--red);}
-  .chain-row{display:flex; align-items:center; flex-wrap:wrap; gap:0; font-family:var(--mono); font-size:13px; letter-spacing:.04em; margin:30px 0;}
-  .chain-step{background:rgba(243,235,220,.06); border:1px solid rgba(243,235,220,.16); padding:10px 18px; border-radius:20px; color:var(--cream);}
-  .chain-arrow{color:var(--red); margin:0 10px; font-weight:700;}
+  .case-tagline{font-family:var(--mono); font-size:13px; font-weight:600; color:var(--accent); margin-bottom:16px;}
+  .case-title{font-size:clamp(34px,6vw,54px); line-height:1.05; margin-bottom:28px;}
 
-  /* ---- SentinelPay (white/engineered) ---- */
-  #world-sentinelpay{background:var(--white); color:var(--ink);}
-  .sent-num{font-family:var(--mono); font-size:14px; color:var(--gray); margin-bottom:6px;}
-  .sent-title{font-family:var(--sans); font-weight:900; font-size:clamp(32px,6vw,58px); letter-spacing:-.02em; line-height:1; margin-bottom:6px;}
-  .sent-sub{font-family:var(--serif); font-style:italic; font-size:20px; color:var(--red); margin-bottom:40px;}
-  .horiz-shot-row{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:20px 0 34px;}
-  @media (max-width:600px){ .horiz-shot-row{grid-template-columns:1fr;} }
-  .horiz-shot{border-radius:8px; overflow:hidden; aspect-ratio:16/9; background:var(--white-off); border:1px solid var(--gray-line);}
-  .horiz-shot img{width:100%; height:100%; object-fit:cover;}
-  .txn-card{background:var(--near-black); color:#fff; border-radius:12px; padding:28px; cursor:pointer; max-width:420px; margin-bottom:8px; transition:transform .3s var(--ease);}
-  .txn-card:hover{transform:translateY(-3px);}
-  .txn-amt{font-family:var(--mono); font-size:22px; font-weight:600; margin-bottom:14px;}
-  .txn-row{display:flex; justify-content:space-between; font-family:var(--mono); font-size:12px; color:#aaa; margin-bottom:6px;}
-  .txn-row b{color:var(--red);}
-  .txn-score{font-family:var(--mono); font-size:34px; font-weight:700; margin:14px 0 6px;}
-  .txn-verdict{display:flex; gap:8px; font-family:var(--mono); font-size:11px; letter-spacing:.06em;}
-  .txn-verdict span{padding:4px 10px; border-radius:12px; background:rgba(255,255,255,.08); color:#888;}
-  .txn-verdict span.active{background:var(--red); color:#fff;}
-  .txn-hint{font-family:var(--mono); font-size:11px; color:var(--gray); margin-bottom:36px;}
-  .pipeline-row{display:none; flex-wrap:wrap; gap:0; font-family:var(--mono); font-size:12.5px; margin:20px 0 36px;}
-  .pipeline-row.active{display:flex;}
-  .pipe-step{background:var(--white-off); border:1px solid var(--gray-line); padding:9px 15px; border-radius:6px;}
-  .pipe-arrow{color:var(--red); margin:0 8px; align-self:center; font-weight:700;}
+  .meta-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-bottom:48px;}
+  @media (max-width:700px){ .meta-grid{grid-template-columns:1fr 1fr;} }
+  .meta-cell{padding:18px 20px; border-right:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .meta-cell:nth-child(4n){border-right:none;}
+  @media (max-width:700px){ .meta-cell:nth-child(2n){border-right:none;} .meta-cell:nth-child(4n){border-right:1px solid var(--line);} .meta-cell:nth-child(2n){border-right:none;} }
+  .meta-label{font-family:var(--mono); font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:6px;}
+  .meta-value{font-size:13.5px; font-weight:700; line-height:1.4;}
+  .meta-value a{color:var(--accent); text-decoration:none;}
+  .meta-value a:hover{text-decoration:underline;}
 
-  /* shared bits for project worlds */
-  .tech-pills{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px;}
-  .tech-pill{font-family:var(--mono); font-size:11.5px; padding:6px 13px; border-radius:3px; border:1px solid; opacity:.85;}
-  .proj-links{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;}
-  .proj-link{font-family:var(--mono); font-size:12.5px; font-weight:600; padding:10px 18px; border-radius:4px; text-decoration:none; border:1px solid; transition:background .2s var(--ease), color .2s var(--ease);}
-  .block-label{font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--red); margin-bottom:12px; display:block;}
-  .block-text{font-size:15px; line-height:1.75; max-width:560px; margin-bottom:30px; opacity:.85;}
+  .case-section{margin-bottom:56px;}
+  .case-section-num{font-family:var(--mono); font-size:12px; color:var(--ink-faint); margin-bottom:8px;}
+  .case-section-title{font-size:clamp(22px,3vw,28px); margin-bottom:20px;}
+  .case-body{font-size:16px; line-height:1.8; color:var(--ink-soft); max-width:680px;}
+  .case-body p{margin-bottom:16px;}
+  .case-body p:last-child{margin-bottom:0;}
+  .case-body strong{color:var(--ink);}
+  .case-quote{font-size:19px; font-weight:700; color:var(--ink); border-left:3px solid var(--accent); padding-left:20px; margin:24px 0; line-height:1.5; max-width:620px;}
 
-  /* ============ JOURNEY WORLD ============ */
-  #world-journey{background:var(--cream); color:var(--ink);}
-  .journey-drag{display:flex; gap:0; overflow-x:auto; cursor:grab; padding-bottom:20px; margin-bottom:8px; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity;}
-  .journey-drag.dragging{cursor:grabbing; scroll-snap-type:none;}
-  .journey-node{flex:0 0 auto; width:220px; padding:0 18px; border-left:2px solid rgba(17,17,16,.15); scroll-snap-align:start;}
-  .journey-node:first-child{border-left:none;}
-  .jn-btn{background:none; border:none; text-align:left; width:100%; padding:0;}
-  .jn-year{font-family:var(--mono); font-size:12px; font-weight:600; color:var(--red); margin-bottom:8px;}
-  .jn-title{font-family:var(--serif); font-size:21px; margin-bottom:6px;}
-  .jn-tag{font-size:12.5px; color:var(--gray);}
-  .journey-hint{font-family:var(--mono); font-size:11px; color:var(--gray); margin-bottom:30px;}
-  .journey-detail{display:none; background:var(--white); border-radius:10px; padding:30px; margin-top:10px;}
-  .journey-detail.active{display:block; animation:stagein .4s var(--ease);}
-  .jd-body{font-size:15px; line-height:1.8; color:var(--ink); max-width:560px; margin-bottom:18px; opacity:.85;}
-  .jd-body p{margin-bottom:12px;}
-  .jd-photos{display:flex; gap:14px; flex-wrap:wrap;}
-  .jd-photo{width:220px;}
-  .jd-photo-frame{aspect-ratio:4/3; border-radius:8px; overflow:hidden; background:var(--cream-deep); border:1px solid rgba(17,17,16,.1);}
-  .jd-photo-frame img{width:100%; height:100%; object-fit:cover;}
-  .jd-photo-cap{font-family:var(--mono); font-size:10.5px; color:var(--gray); margin-top:7px;}
+  .shot-strip2{display:flex; gap:14px; overflow-x:auto; padding-bottom:12px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;}
+  .shot-strip2::-webkit-scrollbar{height:6px;}
+  .shot-strip2::-webkit-scrollbar-thumb{background:var(--line); border-radius:3px;}
+  .shot2{flex:0 0 auto; width:170px; aspect-ratio:9/16; border-radius:10px; overflow:hidden; background:var(--card); border:1px solid var(--line); scroll-snap-align:start;}
+  .shot2.wide{width:280px; aspect-ratio:16/9;}
+  .shot2 img{width:100%; height:100%; object-fit:cover;}
+  .ph-fallback{font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); text-align:center; padding:10px; display:block;}
 
-  /* ============ LAB WORLD ============ */
-  #world-lab{background:var(--black); color:var(--cream);}
-  .lab-title{font-family:var(--sans); font-weight:900; font-size:clamp(30px,5vw,52px); margin-bottom:44px;}
-  .lab-grid{display:flex; flex-wrap:wrap; gap:20px;}
-  .lab-card{background:rgba(243,235,220,.05); border:1px solid rgba(243,235,220,.14); border-radius:14px; padding:28px; width:260px; text-align:left; transition:transform .3s var(--ease), border-color .3s var(--ease);}
-  .lab-card:not(.secret):hover{transform:rotate(-1.5deg) translateY(-4px); border-color:var(--red);}
-  .lab-card-label{font-family:var(--mono); font-size:11px; color:var(--red); letter-spacing:.08em; margin-bottom:10px; text-transform:uppercase;}
-  .lab-card-title{font-family:var(--serif); font-size:24px; margin-bottom:10px;}
-  .lab-card-desc{font-size:13px; color:var(--gray); line-height:1.55;}
-  .lab-card.secret{background:repeating-linear-gradient(135deg, rgba(243,235,220,.05) 0 10px, rgba(243,235,220,.09) 10px 20px);}
-  .secret-block{font-family:var(--mono); font-size:12px; letter-spacing:.05em; color:rgba(243,235,220,.35); line-height:1.9; filter:blur(.4px);}
-  .secret-tag{font-family:var(--mono); font-size:10.5px; color:var(--red); margin-top:14px; letter-spacing:.08em;}
-  .lab-detail{display:none; background:rgba(243,235,220,.05); border:1px solid rgba(243,235,220,.14); border-radius:14px; padding:30px; margin-top:24px; max-width:600px;}
-  .lab-detail.active{display:block; animation:stagein .4s var(--ease);}
+  .feat-list2{display:flex; flex-direction:column; gap:18px;}
+  .feat2{border:1px solid var(--line); border-radius:10px; padding:20px 22px;}
+  .feat2-title{font-size:15.5px; font-weight:800; margin-bottom:8px; display:flex; align-items:center; gap:10px;}
+  .feat2-num{font-family:var(--mono); font-size:12px; color:var(--accent); font-weight:700;}
+  .feat2-text{font-size:14px; color:var(--ink-soft); line-height:1.65;}
+  .feat2-text b{color:var(--ink);}
 
-  /* ============ ABOUT WORLD ============ */
-  #world-about{background:var(--black); color:var(--cream);}
-  .about-stage{min-height:60vh; display:flex; align-items:center; justify-content:center; text-align:center; cursor:pointer;}
-  .about-line{font-family:var(--sans); font-weight:800; font-size:clamp(24px,5vw,46px); line-height:1.25; max-width:720px; letter-spacing:-.01em;}
-  .about-progress{display:flex; gap:6px; justify-content:center; margin-top:40px;}
-  .about-dot{width:6px; height:6px; border-radius:50%; background:rgba(243,235,220,.25); transition:background .3s var(--ease);}
-  .about-dot.on{background:var(--red);}
-  .about-tap-hint{font-family:var(--mono); font-size:11px; color:rgba(243,235,220,.4); text-align:center; margin-top:20px; letter-spacing:.05em;}
-  .about-full{display:none; padding-top:20px;}
-  .about-full.active{display:block; animation:stagein .5s var(--ease);}
-  .pillars-3{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:30px 0 40px;}
-  @media (max-width:700px){ .pillars-3{grid-template-columns:1fr;} }
-  .pillar3{background:rgba(243,235,220,.05); border:1px solid rgba(243,235,220,.14); border-radius:10px; padding:22px;}
-  .pillar3 b{display:block; font-family:var(--serif); font-size:19px; color:var(--red); margin-bottom:8px;}
-  .pillar3 span{font-size:13px; color:var(--gray); line-height:1.55;}
-  .focus-status{margin-top:36px;}
-  .focus-row{display:flex; align-items:center; gap:14px; margin-bottom:10px; font-family:var(--mono); font-size:12.5px;}
-  .focus-row .flabel{width:150px; flex-shrink:0; color:rgba(243,235,220,.7);}
-  .focus-bar-track{flex:1; height:6px; background:rgba(243,235,220,.1); border-radius:3px; overflow:hidden;}
-  .focus-bar-fill{height:100%; background:var(--red); border-radius:3px;}
-  .focus-note{font-family:var(--mono); font-size:10.5px; color:rgba(243,235,220,.4); margin-top:14px;}
+  .challenge-card{background:var(--bg-soft); border-radius:12px; padding:26px 28px; margin-bottom:18px;}
+  .challenge-tag{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--danger); background:var(--danger-soft); padding:4px 11px; border-radius:20px; margin-bottom:14px;}
+  .challenge-title{font-size:16px; font-weight:800; margin-bottom:10px;}
+  .challenge-text{font-size:14px; color:var(--ink-soft); line-height:1.7;}
+  .challenge-text b{color:var(--ink);}
+  .code-block{font-family:var(--mono); font-size:12.5px; background:var(--ink); color:#E5E7EB; border-radius:8px; padding:16px 18px; line-height:1.7; overflow-x:auto; margin:14px 0; white-space:pre;}
 
-  /* ============ PROOF WORLD ============ */
-  #world-proof{background:var(--white-off); color:var(--ink);}
-  .proof-groups2{display:flex; flex-direction:column; gap:34px; margin-bottom:20px;}
-  .pg-label{font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--red); margin-bottom:14px;}
-  .pg-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
-  @media (max-width:640px){ .pg-grid{grid-template-columns:1fr;} }
-  .pg-card{background:var(--white); border:1px solid var(--gray-line); border-radius:8px; padding:17px 19px;}
-  .pg-name{font-weight:700; font-size:14px; margin-bottom:3px;}
-  .pg-meta{font-family:var(--mono); font-size:11px; color:var(--gray);}
-  .cert-grid2{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
-  @media (max-width:640px){ .cert-grid2{grid-template-columns:1fr;} }
-  .cert-card2{background:var(--near-black); color:#fff; border-radius:10px; padding:24px; cursor:pointer; text-align:center; transition:transform .4s var(--ease); perspective:800px;}
-  .cert-card2:hover{transform:translateY(-4px) scale(1.02);}
-  .cert-card2-name{font-size:13.5px; font-weight:700; margin-top:10px;}
-  .cert-card2-view{font-family:var(--mono); font-size:10.5px; color:var(--red); margin-top:8px; letter-spacing:.05em;}
-  .fr-block{margin-top:8px;}
-  .fr-dots{position:relative; height:200px; margin:20px 0 10px;}
-  .fr-dot{position:absolute; width:14px; height:14px; border-radius:50%; background:var(--red); border:none; opacity:.75; transition:opacity .2s var(--ease), transform .2s var(--ease);}
-  .fr-dot:hover{opacity:1; transform:scale(1.3);}
-  .fr-note{display:none; background:var(--white); border-radius:8px; padding:16px 18px; margin-bottom:16px; font-style:italic; font-family:var(--serif); font-size:16px; max-width:440px;}
-  .fr-note.active{display:block; animation:stagein .3s var(--ease);}
-  .fr-chain{display:flex; align-items:center; flex-wrap:wrap; font-family:var(--mono); font-size:12.5px; margin-top:10px;}
+  .limits-box{background:var(--warn-soft); border-radius:10px; padding:22px 24px; margin-top:8px;}
+  .limits-label{font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--warn); margin-bottom:12px;}
+  .limits-list{display:flex; flex-direction:column; gap:8px;}
+  .limits-list li{font-size:13.5px; color:var(--ink); line-height:1.5; display:flex; gap:8px;}
+  .limits-list li::before{content:'—'; color:var(--warn); flex-shrink:0;}
 
-  /* ============ CONTACT WORLD ============ */
-  #world-contact{background:var(--white); color:var(--ink);}
-  .contact-inner2{height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:40px;}
-  .contact-headline{font-family:var(--sans); font-weight:900; font-size:clamp(34px,7vw,66px); line-height:1.05; letter-spacing:-.02em; max-width:760px; margin-bottom:40px;}
-  .contact-links2{display:flex; gap:22px; flex-wrap:wrap; justify-content:center; margin-bottom:44px;}
-  .contact-links2 a{font-family:var(--mono); font-size:14px; font-weight:600; letter-spacing:.05em; text-decoration:none; border-bottom:2px solid var(--ink); padding-bottom:2px; transition:color .2s var(--ease), border-color .2s var(--ease);}
-  .contact-links2 a:hover{color:var(--red); border-color:var(--red);}
-  .contact-sig{font-family:var(--mono); font-size:11.5px; color:var(--gray); letter-spacing:.05em; margin-top:8px;}
+  .proof-table{width:100%; border-collapse:collapse; margin:20px 0;}
+  .proof-table th{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint); text-align:left; padding:8px 14px; border-bottom:1px solid var(--line);}
+  .proof-table td{padding:11px 14px; font-size:13.5px; border-bottom:1px solid var(--line-soft); color:var(--ink-soft);}
+  .proof-table td:last-child{color:var(--success); font-weight:700;}
 
-  /* certificate lightbox */
-  .clbx2-overlay{position:fixed; inset:0; z-index:300; background:rgba(10,10,10,.85); display:flex; align-items:center; justify-content:center; padding:24px; opacity:0; pointer-events:none; transition:opacity .35s var(--ease);}
-  .clbx2-overlay.open{opacity:1; pointer-events:auto;}
-  .clbx2-panel{background:#fff; border-radius:10px; padding:22px; max-width:520px; width:100%; text-align:center; transform:rotateY(90deg) scale(.9); transition:transform .5s var(--ease);}
-  .clbx2-overlay.open .clbx2-panel{transform:rotateY(0) scale(1);}
-  .clbx2-frame{aspect-ratio:4/3; background:var(--white-off); border-radius:6px; overflow:hidden; margin-bottom:14px; display:flex; align-items:center; justify-content:center;}
-  .clbx2-frame img{width:100%; height:100%; object-fit:contain;}
-  .clbx2-name{font-weight:700; margin-bottom:14px; color:var(--ink);}
-  .clbx2-close{font-family:var(--mono); font-size:12px; font-weight:600; background:var(--ink); color:#fff; border:none; padding:9px 18px; border-radius:4px;}
+  .roadmap-list{display:flex; flex-direction:column; gap:10px; margin-top:8px;}
+  .roadmap-item{display:flex; gap:12px; align-items:flex-start; font-size:14px; color:var(--ink-soft); line-height:1.6;}
+  .roadmap-num{font-family:var(--mono); font-size:11px; font-weight:700; color:#fff; background:var(--accent); width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px;}
+
+  .case-pills{display:flex; flex-wrap:wrap; gap:8px; margin:20px 0;}
+  .case-pill{font-family:var(--mono); font-size:12px; padding:6px 13px; border-radius:6px; background:var(--card); color:var(--ink);}
+  .case-links{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;}
+
+  /* SentinelPay live simulator */
+  .sim-card{background:var(--ink); color:#fff; border-radius:14px; padding:28px; max-width:420px; margin:20px 0;}
+  .sim-log{display:flex; flex-direction:column; gap:8px; margin-top:16px; max-height:220px; overflow-y:auto;}
+  .sim-row{display:flex; justify-content:space-between; align-items:center; font-family:var(--mono); font-size:12px; padding:8px 12px; border-radius:6px; background:rgba(255,255,255,.05); opacity:0; transform:translateX(-8px); transition:opacity .3s var(--ease), transform .3s var(--ease);}
+  .sim-row.show{opacity:1; transform:translateX(0);}
+  .sim-row .verdict{font-weight:700; padding:2px 8px; border-radius:10px;}
+  .v-approved{background:rgba(22,163,74,.2); color:#4ADE80;}
+  .v-flagged{background:rgba(217,119,6,.2); color:#FBBF24;}
+  .v-blocked{background:rgba(220,38,38,.2); color:#F87171;}
+  .sim-btn{font-family:var(--mono); font-size:12.5px; font-weight:700; background:var(--accent); color:#fff; border:none; padding:11px 20px; border-radius:8px; margin-top:14px;}
+  .sim-btn:hover{background:var(--accent-deep);}
 </style>
 </head>
 <body>
+<a href="#main" class="skip-link">Skip to content</a>
 
-<!-- ============ ENTRY ============ -->
-<div class="world world-entry active" id="world-entry">
-  <div class="entry-inner">
-    <div class="entry-name">ANSHU PRIYA</div>
-    <div class="entry-role mono">SOFTWARE DEVELOPER · FLUTTER · JAVA · FULL-STACK</div>
-    <div class="entry-tagline">I BUILD SOFTWARE FROM REAL PROBLEMS TO WORKING PRODUCTS.</div>
-    <button class="entry-enter" id="enterBtn">ENTER</button>
-    <div class="entry-dot"><span class="dot"></span></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-badge">AP</span>
+      <span class="brand-name">Anshu Priya</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <ul class="nav-links" id="navLinks" style="list-style:none;margin:0;padding:0;">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="https://github.com/priya-codesdaily/priya-codesdaily/raw/main/Anshu_Priya_Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Download Resume</a></li>
+    </ul>
+    <a href="https://github.com/priya-codesdaily/priya-codesdaily/raw/main/Anshu_Priya_Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm header-cta desktop">Download Resume</a>
   </div>
-</div>
+</header>
 
-<a href="#" class="top-corner on-light" id="topCorner">ANSHU</a>
-<button class="menu-toggle on-light" id="menuToggle"><span class="dot"></span> MENU</button>
+<main id="main">
+  <div class="wrap" id="top" style="height:1px;"></div>
 
-<!-- ============ HOME ============ -->
-<div class="world world-white" id="world-home">
-  <div class="home-inner">
-    <div class="home-role">SOFTWARE DEVELOPER</div>
-    <h1 class="home-name">ANSHU<br>PRIYA</h1>
-    <p class="home-tagline">I build software from real problems to working products.</p>
-    <div class="home-dot-row"><span class="dot"></span></div>
-    <div class="home-objects">
-      <button class="home-obj" data-goto="work"><div class="home-obj-label">01</div><div class="home-obj-title">Work</div><div class="home-obj-desc">Three shipped products, built from real research.</div></button>
-      <button class="home-obj" data-goto="journey"><div class="home-obj-label">02</div><div class="home-obj-title">Journey</div><div class="home-obj-desc">2024 to now — drag through it.</div></button>
-      <button class="home-obj" data-goto="lab"><div class="home-obj-label">03</div><div class="home-obj-title">Lab</div><div class="home-obj-desc">AI, games, and what's still in development.</div></button>
-    </div>
-  </div>
-</div>
-
-<!-- ============ WORK WORLD ============ -->
-<div class="world world-black" id="world-work">
-  <div class="world-inner">
-    <button class="back-link" data-goto="home">← Home</button>
-    <div class="work-title">Selected Work</div>
-    <p class="work-sub">Three products. Their natural shape is part of the story.</p>
-    <div class="work-objects">
-      <button class="work-obj" data-goto="agropredict">
-        <div class="work-obj-num">01</div>
-        <div><div class="work-obj-tag">Agritech · Flutter</div><div class="work-obj-name">AgroPredict</div><div class="work-obj-desc">Farmer price intelligence — field research to working product.</div></div>
-        <div class="work-obj-cue">Enter →</div>
-      </button>
-      <button class="work-obj" data-goto="repshield">
-        <div class="work-obj-num">02</div>
-        <div><div class="work-obj-tag">Safety · Flutter</div><div class="work-obj-name">REPSHIELD</div><div class="work-obj-desc">Discreet personal safety for the first critical hour.</div></div>
-        <div class="work-obj-cue">Enter →</div>
-      </button>
-      <button class="work-obj" data-goto="sentinelpay">
-        <div class="work-obj-num">03</div>
-        <div><div class="work-obj-tag">Fintech · Web</div><div class="work-obj-name">SentinelPay</div><div class="work-obj-desc">Real-time fraud detection, fully explainable.</div></div>
-        <div class="work-obj-cue">Enter →</div>
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- ============ AGROPREDICT WORLD ============ -->
-<div class="world world-cream" id="world-agropredict">
-  <div class="world-inner">
-    <button class="back-link" data-goto="work">← Work</button>
-    <div class="agro-num">01</div>
-    <div class="agro-title">AGROPREDICT</div>
-    <div class="agro-sub">Farmer Price Intelligence</div>
-
-    <div class="stage-bar" id="agroStageBar">
-      <button class="stage-btn agro on" data-stage="why">Why</button>
-      <button class="stage-btn agro" data-stage="research">Research</button>
-      <button class="stage-btn agro" data-stage="build">Build</button>
-      <button class="stage-btn agro" data-stage="engineering">Engineering</button>
-      <button class="stage-btn agro" data-stage="proof">Proof</button>
-    </div>
-
-    <div class="stage-panel active" data-panel="why">
-      <div class="agro-father"><div class="agro-father-frame"><img src="father.jpeg" alt="My father in our farm" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>father.jpeg</span>'"></div></div>
-      <p class="block-text">Farmers often can't tell which nearby mandi offers the best price, and comparing options against travel cost is hard without data. Every harvest, my own family faced the same question — where should we sell?</p>
-    </div>
-
-    <div class="stage-panel" data-panel="research">
-      <span class="block-label">10+ Farmer &amp; Supplier Interviews · Odisha × Jharkhand</span>
-      <p class="block-text">I visited farms across Odisha and Jharkhand and sat with farmers and suppliers, listening to how they actually decide where to sell.</p>
-      <div class="field-photo-row">
-        <div class="field-photo"><img src="farmer1.jpg.jpeg" alt="Jharkhand" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer1.jpg.jpeg</span>'"><div class="field-photo-loc">JHARKHAND</div></div>
-        <div class="field-photo"><img src="farmer2.jpg.jpeg" alt="Jharkhand" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer2.jpg.jpeg</span>'"><div class="field-photo-loc">JHARKHAND</div></div>
-        <div class="field-photo"><img src="farmer3.jpg.jpeg" alt="Jharkhand" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer3.jpg.jpeg</span>'"><div class="field-photo-loc">JHARKHAND</div></div>
-        <div class="field-photo"><img src="farmer4.jpg.jpeg" alt="Jharkhand" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer4.jpg.jpeg</span>'"><div class="field-photo-loc">JHARKHAND</div></div>
-        <div class="field-photo"><img src="farmer5.jpg.jpeg" alt="Odisha" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer5.jpg.jpeg</span>'"><div class="field-photo-loc">ODISHA</div></div>
-        <div class="field-photo"><img src="farmer6.jpg.jpeg" alt="Odisha" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer6.jpg.jpeg</span>'"><div class="field-photo-loc">ODISHA</div></div>
-        <div class="field-photo"><img src="farmer7.jpg.jpeg" alt="Odisha" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer7.jpg.jpeg</span>'"><div class="field-photo-loc">ODISHA</div></div>
-      </div>
-    </div>
-
-    <div class="stage-panel" data-panel="build">
-      <span class="block-label">What I Built</span>
-      <p class="block-text">Live AGMARKNET price data, GPS-based mandi comparison, a transport profit calculator, sell/wait/monitor advice, and Hindi voice input &amp; output.</p>
-      <div class="app-shot-row">
-        <div class="app-shot"><img src="agro.1.jpeg" alt="AgroPredict screen" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>agro.1.jpeg</span>'"></div>
-        <div class="app-shot"><img src="agro.2.jpeg" alt="AgroPredict screen" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>agro.2.jpeg</span>'"></div>
-        <div class="app-shot"><img src="agro.3.jpeg" alt="AgroPredict screen" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>agro.3.jpeg</span>'"></div>
-        <div class="app-shot"><img src="agro.4.jpeg" alt="AgroPredict screen" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>agro.4.jpeg</span>'"></div>
-        <div class="app-shot"><img src="agro.5.jpeg" alt="AgroPredict screen" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>agro.5.jpeg</span>'"></div>
-        <div class="app-shot"><img src="agro.6.jpeg" alt="AgroPredict screen" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>agro.6.jpeg</span>'"></div>
-      </div>
-    </div>
-
-    <div class="stage-panel" data-panel="engineering">
-      <span class="block-label">How It Works</span>
-      <div class="arch-box">Flutter
-   ↓
-API
-   ↓
-AGMARKNET
-   ↓
-Market Data
-
-
-GPS
- ↓
-Distance
- ↓
-Transport Cost
- ↓
-Profit</div>
-      <div class="tech-pills" style="margin-top:24px;">
-        <span class="tech-pill" style="border-color:rgba(17,17,16,.2);">Flutter</span>
-        <span class="tech-pill" style="border-color:rgba(17,17,16,.2);">Dart</span>
-        <span class="tech-pill" style="border-color:rgba(17,17,16,.2);">AGMARKNET API</span>
-        <span class="tech-pill" style="border-color:rgba(17,17,16,.2);">geolocator</span>
-        <span class="tech-pill" style="border-color:rgba(17,17,16,.2);">flutter_tts</span>
-      </div>
-    </div>
-
-    <div class="stage-panel" data-panel="proof">
-      <span class="block-label">Results</span>
-      <p class="block-text">Field-tested with 10+ farmers; features shipped within 24 hours of feedback. Working APK published, along with a field documentary.</p>
-      <div class="proj-links">
-        <a href="https://github.com/priya-codesdaily/agropredict" target="_blank" rel="noopener" class="proj-link" style="border-color:var(--ink); color:var(--ink);">GitHub →</a>
-        <button class="proj-link" style="border-color:var(--ink); color:var(--ink); background:none;" id="agroYtBtn">▶ Documentary</button>
-        <a href="https://github.com/priya-codesdaily/agropredict/blob/main/FIELD_RESEARCH.md" target="_blank" rel="noopener" class="proj-link" style="border-color:var(--ink); color:var(--ink);">Field Research →</a>
-      </div>
-      <div id="agroYtSlot" style="margin-top:20px; max-width:480px;"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ============ REPSHIELD WORLD ============ -->
-<div class="world world-black" id="world-repshield">
-  <div class="world-inner">
-    <button class="back-link" data-goto="work">← Work</button>
-    <div class="rep-num">02</div>
-    <div class="rep-title">REPSHIELD</div>
-    <div class="rep-sub">Discreet Personal Safety</div>
-
-    <p class="block-text" style="color:var(--cream); opacity:.75;">The first few minutes after an incident can be critical — most safety apps ask for too many steps when someone is under stress.</p>
-
-    <div class="stack-deck" id="repDeck">
-      <div class="stack-item" style="transform:rotate(-8deg) translateX(-90px);"><img src="rep.1.jpeg" alt="REPSHIELD" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot; style=&quot;color:#888&quot;>rep.1.jpeg</span>'"></div>
-      <div class="stack-item" style="transform:rotate(-4deg) translateX(-45px);"><img src="rep.2.jpeg" alt="REPSHIELD" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot; style=&quot;color:#888&quot;>rep.2.jpeg</span>'"></div>
-      <div class="stack-item" style="transform:rotate(0deg);"><img src="rep.3.jpeg" alt="REPSHIELD" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot; style=&quot;color:#888&quot;>rep.3.jpeg</span>'"></div>
-      <div class="stack-item" style="transform:rotate(4deg) translateX(45px);"><img src="rep.4.jpeg" alt="REPSHIELD" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot; style=&quot;color:#888&quot;>rep.4.jpeg</span>'"></div>
-      <div class="stack-item" style="transform:rotate(8deg) translateX(90px);"><img src="rep.5.jpeg" alt="REPSHIELD" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot; style=&quot;color:#888&quot;>rep.5.jpeg</span>'"></div>
-      <div class="stack-item" style="transform:rotate(12deg) translateX(135px);"><img src="rep.6.jpeg" alt="REPSHIELD" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot; style=&quot;color:#888&quot;>rep.6.jpeg</span>'"></div>
-    </div>
-    <button class="spread-toggle" id="repSpreadBtn">Spread the panels</button>
-
-    <div class="chain-row" id="repChain" style="opacity:0; max-height:0; overflow:hidden; transition:opacity .5s var(--ease);">
-      <span class="chain-step">SHAKE</span><span class="chain-arrow">→</span>
-      <span class="chain-step">SOS</span><span class="chain-arrow">→</span>
-      <span class="chain-step">GPS</span><span class="chain-arrow">→</span>
-      <span class="chain-step">SMS</span><span class="chain-arrow">→</span>
-      <span class="chain-step">INCIDENT LOG</span><span class="chain-arrow">→</span>
-      <span class="chain-step">SHA-256</span>
-    </div>
-
-    <div style="margin-top:36px;">
-      <div class="tech-pills">
-        <span class="tech-pill" style="border-color:rgba(243,235,220,.25); color:var(--cream);">Flutter</span>
-        <span class="tech-pill" style="border-color:rgba(243,235,220,.25); color:var(--cream);">sensors_plus</span>
-        <span class="tech-pill" style="border-color:rgba(243,235,220,.25); color:var(--cream);">geolocator</span>
-        <span class="tech-pill" style="border-color:rgba(243,235,220,.25); color:var(--cream);">SHA-256</span>
-      </div>
-      <div class="proj-links">
-        <a href="https://github.com/priya-codesdaily/REPSHIELD" target="_blank" rel="noopener" class="proj-link" style="border-color:var(--cream); color:var(--cream);">GitHub →</a>
-        <a href="https://github.com/priya-codesdaily/REPSHIELD/releases/tag/v1.0.0" target="_blank" rel="noopener" class="proj-link" style="border-color:var(--cream); color:var(--cream);">Download APK</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ============ SENTINELPAY WORLD ============ -->
-<div class="world world-white" id="world-sentinelpay">
-  <div class="world-inner">
-    <button class="back-link" data-goto="work">← Work</button>
-    <div class="sent-num">03</div>
-    <div class="sent-title">SENTINELPAY</div>
-    <div class="sent-sub">Real-Time Payment Fraud Detection</div>
-
-    <div class="horiz-shot-row">
-      <div class="horiz-shot"><img src="pay.1.jpeg" alt="SentinelPay dashboard" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>pay.1.jpeg</span>'"></div>
-      <div class="horiz-shot"><img src="pay.2.jpeg" alt="SentinelPay approved" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>pay.2.jpeg</span>'"></div>
-      <div class="horiz-shot"><img src="pay.3.jpeg" alt="SentinelPay blocked" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>pay.3.jpeg</span>'"></div>
-      <div class="horiz-shot"><img src="pay.4.jpeg" alt="SentinelPay history" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>pay.4.jpeg</span>'"></div>
-    </div>
-
-    <div class="txn-card" id="txnCard">
-      <div class="txn-amt">₹48,500</div>
-      <div class="txn-row"><span>VELOCITY</span><b>HIGH</b></div>
-      <div class="txn-row"><span>DEVICE</span><b>UNKNOWN</b></div>
-      <div class="txn-score">87</div>
-      <div class="txn-verdict">
-        <span>Approved</span><span>Flagged</span><span class="active">Blocked</span>
-      </div>
-    </div>
-    <div class="txn-hint">Click the transaction to see the pipeline →</div>
-
-    <div class="pipeline-row" id="pipelineRow">
-      <span class="pipe-step">REQUEST</span><span class="pipe-arrow">→</span>
-      <span class="pipe-step">VALIDATION</span><span class="pipe-arrow">→</span>
-      <span class="pipe-step">RULES</span><span class="pipe-arrow">→</span>
-      <span class="pipe-step">RISK</span><span class="pipe-arrow">→</span>
-      <span class="pipe-step">DECISION</span><span class="pipe-arrow">→</span>
-      <span class="pipe-step">DATABASE</span><span class="pipe-arrow">→</span>
-      <span class="pipe-step">DASHBOARD</span>
-    </div>
-
-    <div class="tech-pills">
-      <span class="tech-pill" style="border-color:var(--gray-line);">Java</span>
-      <span class="tech-pill" style="border-color:var(--gray-line);">Spring Boot</span>
-      <span class="tech-pill" style="border-color:var(--gray-line);">React</span>
-      <span class="tech-pill" style="border-color:var(--gray-line);">PostgreSQL</span>
-    </div>
-    <div class="proj-links">
-      <a href="https://github.com/priya-codesdaily/sentinelpay-web" target="_blank" rel="noopener" class="proj-link" style="border-color:var(--ink); color:var(--ink);">Frontend →</a>
-      <a href="https://github.com/priya-codesdaily/sentinelpay-backend" target="_blank" rel="noopener" class="proj-link" style="border-color:var(--ink); color:var(--ink);">Backend →</a>
-      <button class="proj-link" style="border-color:var(--ink); color:var(--ink); background:none;" id="sentYtBtn">▶ Watch Demo</button>
-    </div>
-    <div id="sentYtSlot" style="margin-top:20px; max-width:480px;"></div>
-  </div>
-</div>
-
-<!-- ============ JOURNEY WORLD ============ -->
-<div class="world world-cream" id="world-journey">
-  <div class="world-inner">
-    <button class="back-link" data-goto="home">← Home</button>
-    <div class="agro-title" style="font-size:clamp(26px,5vw,42px);">MY JOURNEY</div>
-    <p class="journey-hint">Drag sideways, or tap a stop.</p>
-    <div class="journey-drag" id="journeyDrag">
-      <div class="journey-node"><button class="jn-btn" data-jd="17"><div class="jn-year">17 · AFTER 12TH</div><div class="jn-title">Figuring it out</div><div class="jn-tag">No roadmap yet</div></button></div>
-      <div class="journey-node"><button class="jn-btn" data-jd="2024"><div class="jn-year">2024</div><div class="jn-title">Aapna</div><div class="jn-tag">KYC · Customer Support</div></button></div>
-      <div class="journey-node"><button class="jn-btn" data-jd="2025"><div class="jn-year">2025</div><div class="jn-title">Tamil Nadu</div><div class="jn-tag">Androma International Academy</div></button></div>
-      <div class="journey-node"><button class="jn-btn" data-jd="2025-26"><div class="jn-year">2025–26</div><div class="jn-title">Hyderabad</div><div class="jn-tag">Sri Aurobindo — Full-time Teacher</div></button></div>
-      <div class="journey-node"><button class="jn-btn" data-jd="2026"><div class="jn-year">2026</div><div class="jn-title">The Shift</div><div class="jn-tag">Started coding seriously</div></button></div>
-      <div class="journey-node"><button class="jn-btn" data-jd="now"><div class="jn-year">NOW</div><div class="jn-title">Software Engineer</div><div class="jn-tag">Still becoming</div></button></div>
-    </div>
-
-    <div class="journey-detail" data-jdp="17"><div class="jd-body"><p>I finished school without really knowing what I wanted to become. No clear roadmap, no one telling me which path to take. So I started experimenting.</p></div></div>
-    <div class="journey-detail" data-jdp="2024"><div class="jd-body"><p>I was introduced to Aapna through people I met while still figuring out what to do. I explored affiliate marketing and later worked around KYC and customer support — short-term and target-driven, but it taught me that work is different when someone depends on you to deliver.</p></div></div>
-    <div class="journey-detail" data-jdp="2025">
-      <div class="jd-body"><p>I travelled to Tamil Nadu after a referral and completed training before working across two schools — Vivek Ananda School and Kalvi Karpagam School. It wasn't where I expected my career to go, but it taught me confidence, responsibility and how to work with people.</p></div>
-      <div class="jd-photos">
-        <div class="jd-photo"><div class="jd-photo-frame"><img src="vivek-ananda.jpeg.jpeg" alt="Vivek Ananda School" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>vivek-ananda.jpeg.jpeg</span>'"></div><div class="jd-photo-cap">VIVEK ANANDA SCHOOL</div></div>
-        <div class="jd-photo"><div class="jd-photo-frame"><img src="kalvi-karpagam.jpeg.jpeg" alt="Kalvi Karpagam School" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>kalvi-karpagam.jpeg.jpeg</span>'"></div><div class="jd-photo-cap">KALVI KARPAGAM SCHOOL</div></div>
-      </div>
-    </div>
-    <div class="journey-detail" data-jdp="2025-26">
-      <div class="jd-body"><p>Full-time Teacher, LKG–Grade 5, June 2025 – April 2026 at Sri Aurobindo High School. Teaching changed the way I think about software — if something is difficult to understand, I don't immediately blame the user, I ask how I can make it clearer.</p></div>
-      <div class="jd-photos">
-        <div class="jd-photo"><div class="jd-photo-frame"><img src="sri-aurobindo.jpeg.jpeg" alt="Sri Aurobindo School" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>sri-aurobindo.jpeg.jpeg</span>'"></div><div class="jd-photo-cap">SRI AUROBINDO SCHOOL, HYDERABAD</div></div>
-      </div>
-    </div>
-    <div class="journey-detail" data-jdp="2026"><div class="jd-body"><p>In February 2026 I started exploring software development more intentionally. I realised I didn't just enjoy coding — I enjoyed understanding a problem, designing a solution, and turning an idea into something people could use.</p></div></div>
-    <div class="journey-detail" data-jdp="now"><div class="jd-body"><p>BCA · Software Development · Product Building. Still learning, still building — and continuing.</p></div></div>
-  </div>
-</div>
-
-<!-- ============ LAB WORLD ============ -->
-<div class="world world-black" id="world-lab">
-  <div class="world-inner">
-    <button class="back-link" data-goto="home">← Home</button>
-    <div class="lab-title">THE LAB</div>
-    <div class="lab-grid">
-      <button class="lab-card" data-lab="atlas">
-        <div class="lab-card-label">AI · Telegram · Hackathon</div>
-        <div class="lab-card-title">Atlas</div>
-        <div class="lab-card-desc">AI financial assistant — Humanity Foundation.</div>
-      </button>
-      <button class="lab-card" data-lab="jagga">
-        <div class="lab-card-label">AI · Game</div>
-        <div class="lab-card-title">Jagga Jasoos</div>
-        <div class="lab-card-desc">A fun interactive game, built with AI.</div>
-      </button>
-      <div class="lab-card secret">
-        <div class="lab-card-label">Current Builds</div>
-        <div class="secret-block">████████ ██████<br>████ ████████████<br>██████ ██ ████████</div>
-        <div class="secret-tag">AI · GAMES · COMMUNICATION — NOT READY YET</div>
-      </div>
-    </div>
-    <div class="lab-detail" data-labp="atlas">
-      <div class="agro-sub" style="color:var(--red); margin-bottom:14px;">Atlas — AI Financial Assistant</div>
-      <p class="block-text" style="color:var(--cream); opacity:.8;">Participated in an AI-focused hackathon/initiative with Humanity Foundation, exploring what a genuinely useful financial assistant needs beyond a chatbot: natural conversation, market information, watchlists, news, reasoning, and proactive alerts.</p>
-    </div>
-    <div class="lab-detail" data-labp="jagga">
-      <div class="agro-sub" style="color:var(--red); margin-bottom:14px;">Jagga Jasoos</div>
-      <p class="block-text" style="color:var(--cream); opacity:.8;">Not every idea needs to become a startup. Some ideas need to be built simply to learn what's possible. Demo video coming soon.</p>
-    </div>
-  </div>
-</div>
-
-<!-- ============ ABOUT WORLD ============ -->
-<div class="world world-black" id="world-about">
-  <div class="world-inner" style="justify-content:center;">
-    <button class="back-link" data-goto="home" style="position:absolute; top:20px; left:24px;">← Home</button>
-    <div class="about-stage" id="aboutStage">
-      <div>
-        <div class="about-line" id="aboutLine">I DIDN'T START WITH SOFTWARE.</div>
-        <div class="about-progress" id="aboutProgress"></div>
-        <div class="about-tap-hint">Tap to continue</div>
-      </div>
-    </div>
-    <div class="about-full" id="aboutFull">
-      <div class="pillars-3">
-        <div class="pillar3"><b>Teaching</b><span>Teaching taught me to simplify. Knowing something isn't enough — you need to communicate it.</span></div>
-        <div class="pillar3"><b>Farming</b><span>Growing up around farming made real-world problems impossible to ignore.</span></div>
-        <div class="pillar3"><b>Building</b><span>Building gives me the freedom to turn questions into experiments.</span></div>
-      </div>
-      <div class="focus-status">
-        <div class="block-label" style="color:var(--red);">Currently Focused On</div>
-        <div class="focus-row"><span class="flabel">AI</span><div class="focus-bar-track"><div class="focus-bar-fill" style="width:70%"></div></div></div>
-        <div class="focus-row"><span class="flabel">Backend</span><div class="focus-bar-track"><div class="focus-bar-fill" style="width:60%"></div></div></div>
-        <div class="focus-row"><span class="flabel">Flutter</span><div class="focus-bar-track"><div class="focus-bar-fill" style="width:80%"></div></div></div>
-        <div class="focus-row"><span class="flabel">DSA</span><div class="focus-bar-track"><div class="focus-bar-fill" style="width:50%"></div></div></div>
-        <div class="focus-row"><span class="flabel">System Design</span><div class="focus-bar-track"><div class="focus-bar-fill" style="width:40%"></div></div></div>
-        <div class="focus-note">Not skill scores — just where attention is going right now. Going deeper rather than learning everything at once. Google is one of the places I want to reach; a direction, not a guarantee.</div>
-      </div>
-      <button class="back-link" data-goto="proof" style="margin-top:30px;">See the Proof →</button>
-    </div>
-  </div>
-</div>
-
-<!-- ============ PROOF WORLD ============ -->
-<div class="world world-white" id="world-proof">
-  <div class="world-inner">
-    <button class="back-link" data-goto="home">← Home</button>
-    <div class="agro-title" style="font-size:clamp(26px,5vw,42px); color:var(--ink);">PROOF</div>
-    <p class="block-text">Not everything I've learned has a certificate. Some of it has a GitHub repository. Some of it has a classroom.</p>
-
-    <div class="proof-groups2">
-      <div>
-        <div class="pg-label">Education</div>
-        <div class="pg-grid"><div class="pg-card"><div class="pg-name">BCA — Amity University Online</div><div class="pg-meta">Bachelor of Computer Applications · In progress</div></div></div>
-      </div>
-      <div>
-        <div class="pg-label">Experience</div>
-        <div class="pg-grid">
-          <div class="pg-card"><div class="pg-name">Sri Aurobindo High School</div><div class="pg-meta">Full-time Teacher · Jun 2025 – Apr 2026</div></div>
-          <div class="pg-card"><div class="pg-name">Androma International Academy</div><div class="pg-meta">Teaching · Tamil Nadu · 2025</div></div>
-          <div class="pg-card"><div class="pg-name">Aapna</div><div class="pg-meta">KYC / Customer Support · 2024</div></div>
+  <!-- ============ HERO ============ -->
+  <div class="wrap">
+    <section class="hero">
+      <div class="reveal in">
+        <div class="hero-eyebrow">SOFTWARE ENGINEER &amp; FULL-STACK DEVELOPER</div>
+        <h1>Software Engineer &amp; Full-Stack Developer</h1>
+        <p class="hero-sub">BCA Candidate — Engineering purposeful mobile &amp; full-stack systems in AgriTech, Personal Safety, and FinTech.</p>
+        <div class="hero-metas">
+          <div class="meta-chip">🎓 <span class="mono-part">BCA — 4th Semester</span></div>
+          <div class="meta-chip">🛠 <span class="mono-part">Flutter · Java · React · Python</span></div>
+        </div>
+        <div class="hero-ctas">
+          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <a href="https://github.com/priya-codesdaily" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+          <a href="https://linkedin.com/in/a-priya-dev" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
         </div>
       </div>
-      <div>
-        <div class="pg-label">Certifications</div>
-        <div class="cert-grid2" id="certGrid2"></div>
+    </section>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ============ PROJECTS ============ -->
+  <div class="wrap" id="projects">
+    <section>
+      <div class="section-head reveal">
+        <span class="eyebrow">01 — Featured Work</span>
+        <h2 class="section-title">Engineering Case Studies</h2>
+        <p class="section-sub">Three systems, three different engineering problems — each one built end-to-end, bugs and honest limitations included.</p>
       </div>
-      <div>
-        <div class="pg-label">Hackathons</div>
-        <div class="pg-grid"><div class="pg-card"><div class="pg-name">Atlas — AI Financial Assistant</div><div class="pg-meta">Humanity Foundation Hackathon</div></div></div>
+      <div class="proj-grid reveal" id="projGrid"></div>
+    </section>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ============ SKILLS ============ -->
+  <div class="wrap soft-section" style="background:var(--bg-soft);">
+    <section id="skills-anchor">
+      <div class="section-head reveal">
+        <span class="eyebrow">02 — Technical Focus</span>
+        <h2 class="section-title">Skills &amp; Engineering Philosophy</h2>
       </div>
-      <div class="fr-block">
-        <div class="pg-label">Field Research</div>
-        <p class="block-text" style="margin-bottom:14px;">10+ farmers, Odisha × Jharkhand. Tap a point.</p>
-        <div class="fr-dots" id="frDots"></div>
-        <div id="frNoteSlot"></div>
-        <div class="fr-chain">
-          <span class="chain-step" style="border:1px solid var(--gray-line); background:var(--white); color:var(--ink);">TALK</span><span class="chain-arrow">→</span>
-          <span class="chain-step" style="border:1px solid var(--gray-line); background:var(--white); color:var(--ink);">UNDERSTAND</span><span class="chain-arrow">→</span>
-          <span class="chain-step" style="border:1px solid var(--gray-line); background:var(--white); color:var(--ink);">BUILD</span><span class="chain-arrow">→</span>
-          <span class="chain-step" style="border:1px solid var(--gray-line); background:var(--white); color:var(--ink);">TEST</span><span class="chain-arrow">→</span>
-          <span class="chain-step" style="border:1px solid var(--gray-line); background:var(--white); color:var(--ink);">IMPROVE</span>
+      <div class="skills-grid reveal">
+        <div class="skill-col">
+          <div class="skill-col-title"><span class="dot"></span>Mobile &amp; Frontend</div>
+          <div class="skill-list">
+            <span class="skill-tag">Flutter</span><span class="skill-tag">Dart</span>
+            <span class="skill-tag">Responsive Mobile UI</span><span class="skill-tag">State Management</span>
+            <span class="skill-tag">React</span><span class="skill-tag">HTML/CSS/JS</span>
+          </div>
+        </div>
+        <div class="skill-col">
+          <div class="skill-col-title"><span class="dot"></span>Backend &amp; Infrastructure</div>
+          <div class="skill-list">
+            <span class="skill-tag">Java</span><span class="skill-tag">Spring Boot</span>
+            <span class="skill-tag">Python</span><span class="skill-tag">REST APIs</span>
+            <span class="skill-tag">PostgreSQL</span><span class="skill-tag">Node.js / Express</span>
+            <span class="skill-tag">MongoDB</span><span class="skill-tag">Git / GitHub</span>
+          </div>
+        </div>
+        <div class="skill-col">
+          <div class="skill-col-title"><span class="dot"></span>Core Computer Science</div>
+          <div class="skill-list">
+            <span class="skill-tag">Data Structures &amp; Algorithms</span><span class="skill-tag">System Design Thinking</span>
+            <span class="skill-tag">OOP</span><span class="skill-tag">Git Version Control</span>
+          </div>
         </div>
       </div>
+      <div class="skill-honesty reveal">
+        I don't claim equal depth across everything listed. My strongest hands-on experience currently comes from <b>Flutter/mobile development, Java/backend development, APIs, databases, and complete project workflows</b> — end to end, not just the parts that are easy to demo.
+      </div>
+    </section>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ============ EXPERIENCE ============ -->
+  <div class="wrap" id="experience">
+    <section>
+      <div class="section-head reveal">
+        <span class="eyebrow">03 — Professional Experience</span>
+        <h2 class="section-title">Timeline</h2>
+      </div>
+      <div class="exp-timeline reveal">
+        <div class="exp-item">
+          <div>
+            <div class="exp-date">SEPT 2026 — PRESENT</div>
+            <div class="exp-current">Ongoing</div>
+          </div>
+          <div>
+            <div class="exp-role">Full-Stack Developer Trainee</div>
+            <div class="exp-org">Enerzcloud Innovations · <a href="https://lmstraineeprogram.in/courses/full-stack-developer-trainee-program/" target="_blank" rel="noopener">View Program ↗</a></div>
+            <p class="exp-desc">A structured, Monday-to-Friday, 4-week intensive covering both frontend and backend development — from HTML/CSS/JS fundamentals through advanced JavaScript, Git, Node.js/Express backend development, MongoDB integration, authentication, API integration, and deployment.</p>
+            <div class="exp-course">Trainees build a complete end-to-end web application as a capstone project, integrating frontend, backend, and database technologies — practical skills to develop, deploy, and manage full-stack web applications.</div>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-date">JUNE 2025 — APRIL 2026</div>
+          <div>
+            <div class="exp-role">Primary Educator, LKG – Grade 5</div>
+            <div class="exp-org">Sri Aurobindo High School · Hyderabad</div>
+            <p class="exp-desc"><b>Communication &amp; Logic:</b> Delivered structured daily instruction, breaking down complex foundational concepts into digestible modules for 100+ students.</p>
+            <p class="exp-desc"><b>Leadership &amp; Adaptability:</b> Managed classroom operations, student evaluation, and conflict resolution under daily deadline constraints.</p>
+          </div>
+        </div>
+        <div class="exp-item">
+          <div class="exp-date">FEB 2025 — MAY 2025</div>
+          <div>
+            <div class="exp-role">Student Counselor &amp; Activity Mentor</div>
+            <div class="exp-org">Androma International Academy · Tamil Nadu</div>
+            <p class="exp-desc"><b>Adaptability &amp; Relocation:</b> Adapted quickly to regional educational institutions across Tamil Nadu (Vivek Ananda School &amp; Kalvi Karpagam School), managing student programs and creative activities.</p>
+            <p class="exp-desc"><b>Mentorship:</b> Guided students through experiential workshops, honing interpersonal management and clear presentation skills.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ============ CREDENTIALS ============ -->
+  <div class="wrap soft-section" style="background:var(--bg-soft);" id="credentials">
+    <section>
+      <div class="section-head reveal">
+        <span class="eyebrow">04 — Verified Credentials</span>
+        <h2 class="section-title">Certifications</h2>
+      </div>
+      <div class="cred-grid reveal">
+        <div class="cred-card">
+          <div class="cred-badge">📊</div>
+          <div class="cred-title">TATA GenAI Powered Data Analytics</div>
+          <div class="cred-meta">Forage · July 2026</div>
+          <div class="cred-skills-label">Skills Verified</div>
+          <div class="cred-skills">
+            <span class="cred-skill">Exploratory Data Analysis</span>
+            <span class="cred-skill">Customer Risk Profiling</span>
+            <span class="cred-skill">AI-Assisted Analysis</span>
+            <span class="cred-skill">Data Visualization</span>
+          </div>
+          <a href="cert-tata-genai.jpg.pdf" target="_blank" rel="noopener" class="cred-view">↗ View Credential</a>
+        </div>
+        <div class="cred-card">
+          <div class="cred-badge">🏦</div>
+          <div class="cred-title">Commonwealth Bank Software Engineering</div>
+          <div class="cred-meta">Forage Virtual Experience · June 2026</div>
+          <div class="cred-skills-label">Skills Verified</div>
+          <div class="cred-skills">
+            <span class="cred-skill">.NET Backend</span>
+            <span class="cred-skill">React / Redux</span>
+            <span class="cred-skill">REST APIs</span>
+            <span class="cred-skill">Unit Testing</span>
+            <span class="cred-skill">Git &amp; Pull Requests</span>
+          </div>
+          <a href="cert-commonwealth.jpg.pdf" target="_blank" rel="noopener" class="cred-view">↗ View Credential</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ============ ABOUT ============ -->
+  <div class="wrap" id="about">
+    <section>
+      <div class="section-head reveal">
+        <span class="eyebrow">05 — About</span>
+        <h2 class="section-title">The Journey to Google</h2>
+      </div>
+      <div class="about-box reveal">
+        <p>I am a BCA student and full-stack software engineer driven by building software that solves high-stakes, real-world problems. My path into engineering was shaped by hands-on experience as an educator across schools in Tamil Nadu and high school institutions. Teaching refined my ability to break down complex systems into fundamental logic, communicate with clarity, and manage responsibilities with empathy — skills I apply directly to software engineering today.</p>
+        <p class="goal-line">My long-term goal is to engineer large-scale, impactful systems at <span class="accent">Google</span>. Currently, I focus on building domain-specific applications in AgriTech, Personal Safety, and FinTech while continuously deepening my knowledge in Data Structures and System Design.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <h2 class="foot-headline">Let's build something impactful together.</h2>
+        <p class="foot-sub">Open to software engineering internships, full-stack opportunities, and teams working on problems that matter.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-link-row"><a href="mailto:priyatech.logic@gmail.com" class="foot-link">Email</a><button class="copy-btn" id="copyEmailBtn">Copy</button></div>
+        <a href="https://linkedin.com/in/a-priya-dev" target="_blank" rel="noopener" class="foot-link">LinkedIn ↗</a>
+        <a href="https://github.com/priya-codesdaily" target="_blank" rel="noopener" class="foot-link">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Anshu Priya</span>
+      <span>Built with intention.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     CASE STUDY: AGROPREDICT
+=============================================================== -->
+<div class="case-view" id="case-agropredict">
+  <div class="case-bar"><div class="case-bar-inner"><button class="case-back" data-close>← Back to Projects</button></div></div>
+  <div class="case-content">
+    <div class="case-tagline">AgriTech · Flutter · Rule-Based Decision Engine</div>
+    <h1 class="case-title">AgroPredict</h1>
+
+    <div class="meta-grid">
+      <div class="meta-cell"><div class="meta-label">Role</div><div class="meta-value">Lead Developer — End-to-End</div></div>
+      <div class="meta-cell"><div class="meta-label">Tech Stack</div><div class="meta-value">Flutter, Dart, AGMARKNET API</div></div>
+      <div class="meta-cell"><div class="meta-label">Research Period</div><div class="meta-value">May – July 2026</div></div>
+      <div class="meta-cell"><div class="meta-label">Links</div><div class="meta-value"><a href="https://github.com/priya-codesdaily/agropredict" target="_blank" rel="noopener">GitHub</a> · <a href="https://youtu.be/2PWweDEcCpc" target="_blank" rel="noopener">Documentary</a></div></div>
+    </div>
+
+    <div class="case-section">
+      <div class="case-section-num">01</div>
+      <h2 class="case-section-title">The Problem &amp; The Vision</h2>
+      <div class="case-body">
+        <p>I grew up in a farming family — my father grows crops, my mother handles the selling decisions. I watched, year after year, the same problem play out: harvest is ready, and now what? Sell here or travel? Today or wait? Nobody in the family had a reliable way to answer that.</p>
+        <p>Farmers know the price board at their local mandi. They almost never know what the same crop is fetching at a mandi 50–300km away, whether the price difference justifies the trip, or whether today is even a good day to sell.</p>
+        <p class="case-quote">"Kam jankari hone ke karan samne wale mandi mein hi bech dete hai." — Because of low information, we sell at the nearest mandi.</p>
+        <p><strong>Target audience:</strong> smallholder farmers who lack an easy way to compare mandi prices, distance, and transport cost — especially those for whom English, text-heavy interfaces are a real barrier.</p>
+      </div>
+    </div>
+
+    <div class="case-section">
+      <div class="case-section-num">02</div>
+      <h2 class="case-section-title">Field Research</h2>
+      <div class="case-body">
+        <p>I spoke with <strong>25 people</strong> — mostly farmers with their own land, plus 2 market agents — across <strong>Jharkhand (~60%) and Odisha (~40%)</strong>, May–July 2026. Informal conversations, direct farm observation, and live app-testing sessions — not a formal survey, but a consistent pattern: information gap → sell at the nearest mandi → lower net profit.</p>
+        <p>A real example from the research: mangoes selling locally at ₹1,500/qtl were fetching ₹1,800/qtl at Berhampur mandi, 347km away — still profitable by roughly ₹200/qtl after estimated transport cost.</p>
+      </div>
+      <div class="shot-strip2">
+        <div class="shot2"><img src="farmer1.jpg.jpeg" alt="Field research, Jharkhand" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer1.jpg.jpeg</span>'"></div>
+        <div class="shot2"><img src="farmer2.jpg.jpeg" alt="Field research, Jharkhand" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer2.jpg.jpeg</span>'"></div>
+        <div class="shot2"><img src="farmer5.jpg.jpeg" alt="Field research, Odisha" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer5.jpg.jpeg</span>'"></div>
+        <div class="shot2"><img src="farmer6.jpg.jpeg" alt="Field research, Odisha" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer6.jpg.jpeg</span>'"></div>
+        <div class="shot2"><img src="father.jpeg" alt="My father in our farm" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>father.jpeg</span>'"></div>
+      </div>
+    </div>
+
+    <div class="case-section">
+      <div class="case-section-num">03</div>
+      <h2 class="case-section-title">Technical Architecture &amp; System Design</h2>
+      <div class="case-body"><p>AgroPredict is built around a <strong>rule-based decision engine</strong> — not a machine learning model. Every recommendation is transparent and traceable to a specific threshold, which matters when the person reading the advice can't read English and needs to trust it on faith.</p></div>
+      <div class="feat-list2">
+        <div class="feat2"><div class="feat2-title"><span class="feat2-num">01</span>Live Mandi Price Checking</div><div class="feat2-text">Pulls live government price data via the <b>AGMARKNET API</b> for a searched crop across every reporting mandi — the foundation everything else builds on.</div></div>
+        <div class="feat2"><div class="feat2-title"><span class="feat2-num">02</span>Smart Advice Engine (Rule-Based)</div><div class="feat2-text">Computes average price across mandis and classifies the situation: <b>SELL</b> if price is 20%+ above average or average is healthy &amp; stable; <b>WAIT</b> if average is low or trending down; <b>MONITOR</b> otherwise. Plain-language reasons in English and Hindi.</div></div>
+        <div class="feat2"><div class="feat2-title"><span class="feat2-num">03</span>GPS Nearest Mandi + Distance-Aware Recommendations</div><div class="feat2-text">Distance to every mandi calculated via the <b>Haversine formula</b> against a hand-built local mandi coordinate database (55 mandis across the Jharkhand–Odisha border — no free API covers rural mandis at this granularity).</div></div>
+        <div class="feat2"><div class="feat2-title"><span class="feat2-num">04</span>Transport &amp; Shared Transport Calculators</div><div class="feat2-text">Distance + quantity → transport cost (₹12/km), total earnings, net profit, and a ✅ Worth It / ❌ Not Worth It verdict. The Shared Transport calculator lets neighbors splitting a trip see cost-per-farmer and total savings — a feature no mainstream agritech app formalizes.</div></div>
+        <div class="feat2"><div class="feat2-title"><span class="feat2-num">05</span>Hindi + Voice Input/Output</div><div class="feat2-text">Full Hindi UI toggle, voice input for crop names, and <b>flutter_tts</b> reading the final advice aloud — a farmer doesn't have to read a single word to get an answer.</div></div>
+      </div>
+    </div>
+
+    <div class="case-section">
+      <div class="case-section-num">04</div>
+      <h2 class="case-section-title">Engineering Challenges &amp; Solutions</h2>
+      <div class="challenge-card">
+        <span class="challenge-tag">Bug</span>
+        <div class="challenge-title">Recommending a mandi 1,353km away</div>
+        <div class="challenge-text">The nearby-mandi radius defaulted to <b>500km</b>. Combined with a sparse rural mandi database, the app once recommended a mandi in Tamil Nadu to a farmer in Jharkhand — 1,353km away. Root cause: bad default + genuinely sparse data (no free API covers rural mandis at this granularity). Fix: hand-built a 55-mandi local coordinate database from Google Maps and tightened the radius to 50km.</div>
+      </div>
+      <div class="challenge-card">
+        <span class="challenge-tag">Bug</span>
+        <div class="challenge-title">Silent key-mismatch crash in the profit calculator</div>
+        <div class="challenge-text">The calculation function returned keys like <b>netInHand</b> and <b>extraVsLocal</b>, but the UI was reading <b>netGain</b> and <b>extraEarnings</b> — a silent mismatch that crashed the profit screen with no clear error. Fixed by aligning the return map to what the UI actually expected, and used the incident to standardize naming across the codebase.</div>
+      </div>
+      <div class="challenge-card">
+        <span class="challenge-tag">Bug</span>
+        <div class="challenge-title">A TabController that broke when I added a feature in the wrong place</div>
+        <div class="challenge-text">Wiring the Shared Transport calculator directly into the price-result tabs broke tab navigation — nested navigation inside a <b>TabBarView</b> interfered with the TabController. Solved by choosing better information architecture: moved it to a standalone screen launched from the Home Screen, keeping the existing 3-tab flow untouched.</div>
+      </div>
+      <div class="limits-box">
+        <div class="limits-label">Stated Honestly — Limitations</div>
+        <ul class="limits-list">
+          <li>Curated mandi database (~70+ cities) — not full national coverage</li>
+          <li>Small qualitative sample — 25 conversations, not a formal survey</li>
+          <li>Distance is GPS-estimated, not actual road distance</li>
+          <li>Transport cost uses a single ₹12/km rate — vehicle type not yet distinguished</li>
+          <li>No deployed user base with tracked outcomes yet — impact on real earnings not measured</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="case-section">
+      <div class="case-section-num">05</div>
+      <h2 class="case-section-title">Key Results &amp; Next Steps</h2>
+      <div class="case-body"><p>The clearest proof isn't a metric — it's the feedback loop. When my mother asked "which rice?" during testing, the variety selector shipped within 24 hours. When farmers said reading was hard, Hindi voice output shipped the same week.</p></div>
+      <table class="proof-table">
+        <thead><tr><th>What a farmer said</th><th>What shipped</th></tr></thead>
+        <tbody>
+          <tr><td>"Kaunsi chawal?" (Which rice?)</td><td>Variety selector — 24 hrs</td></tr>
+          <tr><td>"Padhne mein dikkat hota hai."</td><td>Hindi UI + voice output</td></tr>
+          <tr><td>Farmers call friends to compare prices</td><td>Multi-mandi comparison view</td></tr>
+          <tr><td>Neighbors informally split transport cost</td><td>Shared Transport Calculator</td></tr>
+        </tbody>
+      </table>
+      <div class="roadmap-list">
+        <div class="roadmap-item"><span class="roadmap-num">1</span>Price-date transparency &amp; a "stale data" warning past 48 hours</div>
+        <div class="roadmap-item"><span class="roadmap-num">2</span>One-tap feedback loop — "Was this advice useful?"</div>
+        <div class="roadmap-item"><span class="roadmap-num">3</span>Odia language support, and a price-history graph farmers explicitly asked for</div>
+        <div class="roadmap-item"><span class="roadmap-num">4</span>A small 15–30 farmer pilot, tracking whether advice actually changes behavior</div>
+      </div>
+      <div class="case-pills">
+        <span class="case-pill">Flutter</span><span class="case-pill">Dart</span><span class="case-pill">AGMARKNET API</span>
+        <span class="case-pill">Geolocator</span><span class="case-pill">flutter_tts</span><span class="case-pill">speech_to_text</span>
+      </div>
+      <div class="case-links">
+        <a href="https://github.com/priya-codesdaily/agropredict" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub ↗</a>
+        <a href="https://youtu.be/2PWweDEcCpc" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">▶ Documentary</a>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- ============ CONTACT WORLD ============ -->
-<div class="world world-white" id="world-contact">
-  <div class="contact-inner2">
-    <button class="back-link" data-goto="home" style="position:absolute; top:20px; left:24px;">← Home</button>
-    <div class="contact-headline">HAVE A PROBLEM<br>WORTH BUILDING?</div>
-    <div class="contact-links2">
-      <a href="https://github.com/priya-codesdaily" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/a-priya-dev" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:priyatech.logic@gmail.com">Email</a>
-      <a href="https://github.com/priya-codesdaily/priya-codesdaily/raw/main/Anshu_Priya_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+<!-- ============================================================
+     CASE STUDY: REPSHIELD
+=============================================================== -->
+<div class="case-view" id="case-repshield">
+  <div class="case-bar"><div class="case-bar-inner"><button class="case-back" data-close>← Back to Projects</button></div></div>
+  <div class="case-content">
+    <div class="case-tagline">Safety Tech · Flutter · Real Device Tested</div>
+    <h1 class="case-title">REPSHIELD</h1>
+
+    <div class="meta-grid">
+      <div class="meta-cell"><div class="meta-label">Role</div><div class="meta-value">Solo Developer — End-to-End</div></div>
+      <div class="meta-cell"><div class="meta-label">Tech Stack</div><div class="meta-value">Flutter, Dart, Sensors Plus</div></div>
+      <div class="meta-cell"><div class="meta-label">Test Device</div><div class="meta-value">TECNO KL4h · Android 14</div></div>
+      <div class="meta-cell"><div class="meta-label">Links</div><div class="meta-value"><a href="https://github.com/priya-codesdaily/REPSHIELD" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/priya-codesdaily/REPSHIELD/releases/tag/v1.0.0" target="_blank" rel="noopener">APK</a></div></div>
     </div>
-    <span class="dot"></span>
-    <div class="contact-sig">ANSHU PRIYA · SOFTWARE DEVELOPER · BCA STUDENT · BUILDER</div>
+
+    <div class="case-section">
+      <div class="case-section-num">01</div>
+      <h2 class="case-section-title">The Problem &amp; The Vision</h2>
+      <div class="case-body">
+        <p>It's 10:30 PM. Someone is travelling home alone on a bus. She feels uncomfortable but isn't in immediate danger. She has no way to silently let someone know where she is — or what happens if she suddenly stops responding.</p>
+        <p>Most people in uncomfortable situations face three problems: <strong>no silent way to call for help</strong> (calling openly can escalate the situation, typing takes too long), <strong>no proof when something goes wrong</strong> (incidents go unreported because there's no evidence), and <strong>nobody is watching</strong> (if someone stops responding, no system notices).</p>
+        <p><strong>Target audience:</strong> anyone in a situation that feels unsafe but not yet dangerous — where speed, discretion, and evidence all matter more than a loud alarm.</p>
+      </div>
+    </div>
+
+    <div class="case-section">
+      <div class="case-section-num">02</div>
+      <h2 class="case-section-title">App Gallery</h2>
+      <div class="case-body"><p>Nine working features, all tested on a real Android 14 device over wireless ADB debugging.</p></div>
+      <div class="shot-strip2">
+        <div class="shot2"><img src="rep.1.jpeg" alt="REPSHIELD screen" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>rep.1.jpeg</span>'"></div>
+        <div class="shot2"><img src="rep.2.jpeg" alt="REPSHIELD screen" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>rep.2.jpeg</span>'"></div>
+        <div class="shot2"><img src="rep.3.jpeg" alt="REPSHIELD screen" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>rep.3.jpeg</span>'"></div>
+        <div class="shot2"><img src="rep.4.jpeg" alt="REPSHIELD screen" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>rep.4.jpeg</span>'"></div>
+        <div class="shot2"><img src="rep.5.jpeg" alt="REPSHIELD screen" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>rep.5.jpeg</span>'"></div>
+        <div class="shot2"><img src="rep.6.jpeg" alt="REPSHIELD screen" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>rep.6.jpeg</span>'"></div>
+      </div>
+    </div>
+
+    <div class="case-section">
+      <div class="case-section-num">03</div>
+      <h2 class="case-section-title">Technical Architecture &amp; System Design</h2>
+      <div class="case-body"><p>The real engineering challenge wasn't building an SOS button — it was connecting <strong>Sensor → Trigger → GPS → Emergency Communication → Local Storage → Evidence Integrity</strong> while keeping the experience simple enough to use under pressure.</p></div>
+      <div class="feat-list2">
+        <div class="feat2"><div class="feat2-title"><span class="feat2-num">01</span>SOS with Live GPS Location</div><div class="feat2-text">Long-press fetches live GPS, opens SMS pre-filled with an emergency message and exact Google Maps link. Tested on a real device — the trusted contact received the exact coordinates within seconds.</div>
+          <div class="code-block">🚨 EMERGENCY! I need help immediately!
+My location: https://maps.google.com/?q=22.4300569,84.6967738</div>
+        </div>
+        <div class="feat2"><div class="feat2-title"><span class="feat2-num">02</span>Shake-to-Trigger SOS</div><div class="feat2-text">The accelerometer constantly monitors movement. When acceleration = √(x²+y²+z²) exceeds a threshold, SOS fires automatically — no screen tap needed, works from inside a bag or pocket.</div></div>
+        <div class="feat2"><div class="feat2-title"><span class="feat2-num">03</span>Forensic Journal with SHA-256 Sealing</div><div class="feat2-text">The user describes an incident; the app generates a <b>SHA-256 hash</b> of the text plus timestamp — the same technology used in blockchain. If even one character changes later, the hash changes completely, proving the entry wasn't tampered with after the fact.</div></div>
+        <div class="feat2"><div class="feat2-title"><span class="feat2-num">04</span>Stealth Mode</div><div class="feat2-text">One tap hides all system UI and returns a pure black screen — the phone looks off, but shake detection and SOS stay fully active underneath.</div>
+          <div class="code-block">SystemChrome.setEnabledSystemUIMode(
+  SystemUiMode.manual,
+  overlays: [], // nothing visible
+);
+return Scaffold(backgroundColor: Colors.black);
+// exit: long-press anywhere</div>
+        </div>
+        <div class="feat2"><div class="feat2-title"><span class="feat2-num">05</span>Safety Timer</div><div class="feat2-text">A countdown the user sets before entering an uncertain situation. Tap "I'm Safe" before it hits zero, or an alert begins.</div></div>
+      </div>
+    </div>
+
+    <div class="case-section">
+      <div class="case-section-num">04</div>
+      <h2 class="case-section-title">Engineering Challenges &amp; Solutions</h2>
+      <div class="challenge-card">
+        <span class="challenge-tag">Design Challenge</span>
+        <div class="challenge-title">Simple enough to use under pressure</div>
+        <div class="challenge-text">Connecting six distinct subsystems (sensor, GPS, SMS, local storage, hashing, UI state) is straightforward on its own — the actual hard problem was making all six work reliably enough that someone under real stress, who cannot look at instructions, can trigger help correctly on the first try. That constraint shaped every feature: shake instead of a precise tap target, one long-press for stealth exit instead of a menu, a single SOS button instead of a form.</div>
+      </div>
+      <div class="limits-box">
+        <div class="limits-label">Stated Honestly — v1.0.0 Scope</div>
+        <ul class="limits-list">
+          <li>Contacts are stored locally (SharedPreferences) — not yet cloud-backed, so evidence is lost if the phone is lost</li>
+          <li>SOS sends via SMS, one contact at a time in v1 — simultaneous multi-contact alerts are a v2.0 feature</li>
+          <li>No authentication layer yet — anyone with the device can access saved evidence</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="case-section">
+      <div class="case-section-num">05</div>
+      <h2 class="case-section-title">Key Results &amp; Next Steps</h2>
+      <table class="proof-table">
+        <thead><tr><th>Test</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>SOS SMS sent</td><td>✅ Real SMS received by contact</td></tr>
+          <tr><td>GPS accuracy</td><td>✅ Exact coordinates confirmed</td></tr>
+          <tr><td>Shake trigger</td><td>✅ Activates without screen touch</td></tr>
+          <tr><td>Stealth mode</td><td>✅ Black screen, app still active</td></tr>
+          <tr><td>Journal hashing</td><td>✅ SHA-256 seal generated</td></tr>
+          <tr><td>Android 14 device</td><td>✅ Tested end-to-end</td></tr>
+        </tbody>
+      </table>
+      <div class="case-body" style="margin-bottom:8px;"><p><strong>v2.0 — Safety Sessions:</strong> the biggest planned upgrade turns the timer into a full 6-stage escalation ladder — session start → check-in prompt → no-response alert → SMS to contacts with last known location → contact takes action → SOS trigger → critical escalation. The core principle: the app detects non-response, not the reason for it — it never assumes what happened, only that the user hasn't checked in.</p></div>
+      <div class="roadmap-list">
+        <div class="roadmap-item"><span class="roadmap-num">1</span>Silent Evidence Mode — automatic audio/photo capture when danger is detected</div>
+        <div class="roadmap-item"><span class="roadmap-num">2</span><b>Firebase Authentication</b> — secure Gmail/phone login so evidence stays protected and accessible even if the phone is lost</div>
+        <div class="roadmap-item"><span class="roadmap-num">3</span>Fake app icon — disguised as a calculator, opened only with a secret code</div>
+        <div class="roadmap-item"><span class="roadmap-num">4</span>Multi-contact simultaneous alerts + live location sharing during a session</div>
+      </div>
+      <div class="case-pills">
+        <span class="case-pill">Flutter</span><span class="case-pill">Dart</span><span class="case-pill">Geolocator</span>
+        <span class="case-pill">Sensors Plus</span><span class="case-pill">Crypto (SHA-256)</span><span class="case-pill">SharedPreferences</span>
+      </div>
+      <div class="case-links">
+        <a href="https://github.com/priya-codesdaily/REPSHIELD" target="_blank" rel="noopener" class="btn btn-primary btn-sm">GitHub ↗</a>
+        <a href="https://github.com/priya-codesdaily/REPSHIELD/releases/tag/v1.0.0" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Download APK</a>
+      </div>
+    </div>
   </div>
 </div>
 
-<!-- ============ RADIAL MENU ============ -->
-<div class="radial-overlay" id="radialOverlay">
-  <button class="radial-close" id="radialClose">✕</button>
-  <div class="radial-grid">
-    <button class="radial-item" data-goto="work">Work</button>
-    <span></span>
-    <button class="radial-item" data-goto="lab">Lab</button>
-    <div class="radial-item" style="border:none; cursor:default;" >—</div>
-    <div class="radial-center">ANSHU</div>
-    <button class="radial-item" data-goto="journey">Journey</button>
-    <button class="radial-item" data-goto="about">About</button>
-    <div style="border:none;"></div>
-    <button class="radial-item" data-goto="proof">Proof</button>
-  </div>
-</div>
-<div style="position:fixed; bottom:26px; left:50%; transform:translateX(-50%); z-index:210;" id="radialContactWrap"></div>
+<!-- ============================================================
+     CASE STUDY: SENTINELPAY
+=============================================================== -->
+<div class="case-view" id="case-sentinelpay">
+  <div class="case-bar"><div class="case-bar-inner"><button class="case-back" data-close>← Back to Projects</button></div></div>
+  <div class="case-content">
+    <div class="case-tagline">FinTech · Java + Spring Boot + React · Explainable Risk Engine</div>
+    <h1 class="case-title">SentinelPay</h1>
 
-<!-- ============ CERTIFICATE LIGHTBOX ============ -->
-<div class="clbx2-overlay" id="clbx2Overlay">
-  <div class="clbx2-panel">
-    <div class="clbx2-frame" id="clbx2Frame"></div>
-    <div class="clbx2-name" id="clbx2Name"></div>
-    <button class="clbx2-close" id="clbx2Close">Close</button>
+    <div class="meta-grid">
+      <div class="meta-cell"><div class="meta-label">Role</div><div class="meta-value">Lead Developer — Full-Stack</div></div>
+      <div class="meta-cell"><div class="meta-label">Tech Stack</div><div class="meta-value">Java, Spring Boot, React</div></div>
+      <div class="meta-cell"><div class="meta-label">Database</div><div class="meta-value">PostgreSQL</div></div>
+      <div class="meta-cell"><div class="meta-label">Links</div><div class="meta-value"><a href="https://github.com/priya-codesdaily/sentinelpay-web" target="_blank" rel="noopener">Frontend</a> · <a href="https://github.com/priya-codesdaily/sentinelpay-backend" target="_blank" rel="noopener">Backend</a></div></div>
+    </div>
+
+    <div class="case-section">
+      <div class="case-section-num">01</div>
+      <h2 class="case-section-title">The Problem &amp; The Vision</h2>
+      <div class="case-body">
+        <p>Payments carry real financial risk, and the moment that risk actually gets decided is before a transaction is allowed to go through — not after. A transaction needs to be evaluated in real time: does this look safe, or does it need to be stopped?</p>
+        <p>SentinelPay is built around exactly that decision. Instead of simply recording a transaction, it evaluates each one live and decides whether to approve it, flag it for review, or block it — and explains exactly why, instead of behaving like a black box.</p>
+        <p><strong>Target audience:</strong> this is a demonstration of production-grade fintech risk engineering — the kind of explainable, auditable decisioning that real payment platforms need, built to understand how those systems actually work under the hood.</p>
+      </div>
+    </div>
+
+    <div class="case-section">
+      <div class="case-section-num">02</div>
+      <h2 class="case-section-title">Dashboard Gallery</h2>
+      <div class="shot-strip2">
+        <div class="shot2 wide"><img src="pay.1.jpeg" alt="SentinelPay dashboard" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>pay.1.jpeg</span>'"></div>
+        <div class="shot2 wide"><img src="pay.2.jpeg" alt="SentinelPay approved" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>pay.2.jpeg</span>'"></div>
+        <div class="shot2 wide"><img src="pay.3.jpeg" alt="SentinelPay blocked" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>pay.3.jpeg</span>'"></div>
+        <div class="shot2 wide"><img src="pay.4.jpeg" alt="SentinelPay history" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>pay.4.jpeg</span>'"></div>
+      </div>
+    </div>
+
+    <div class="case-section">
+      <div class="case-section-num">03</div>
+      <h2 class="case-section-title">Technical Architecture &amp; System Design</h2>
+      <div class="case-body"><p><strong>Request → Validation → Rules → Risk Evaluation → Decision → Persistence → Dashboard.</strong> Every transaction runs through independent checks — amount, time of day, payee velocity, device recognition — and each triggered check adds points plus a specific, plain-English reason.</p></div>
+      <div class="feat-list2">
+        <div class="feat2"><div class="feat2-title"><span class="feat2-num">01</span>Explainable Risk Scoring</div><div class="feat2-text">Example: someone sends ₹15,000 at 1am. The system doesn't just say "blocked" — it returns <b>Risk Score: 45 — FLAGGED</b>, with reasons: "High amount transaction (+30)", "Unusual transaction hour (+15)".</div></div>
+        <div class="feat2"><div class="feat2-title"><span class="feat2-num">02</span>Live Fraud Attack Simulator</div><div class="feat2-text">Fires a rapid burst of transactions at the same payee. A single transaction rarely looks suspicious alone — real fraud shows up as a <b>pattern over time</b>. Try it below.</div>
+          <div class="sim-card">
+            <div style="font-family:var(--mono); font-size:11px; color:#9CA3AF; letter-spacing:.05em; text-transform:uppercase; margin-bottom:6px;">Live Simulator</div>
+            <div style="font-size:14px; font-weight:600;">Rapid transactions from same payee →</div>
+            <div class="sim-log" id="simLog"></div>
+            <button class="sim-btn" id="simRunBtn">Run Attack Simulation</button>
+          </div>
+        </div>
+        <div class="feat2"><div class="feat2-title"><span class="feat2-num">03</span>Device Fingerprinting</div><div class="feat2-text">Before every transaction, the browser collects screen resolution, timezone, browser type, and language into a rough fingerprint string. If a known payee suddenly transacts from a new fingerprint, that's a risk signal: <b>"Transaction from unrecognized device (+20)"</b>.</div></div>
+        <div class="feat2"><div class="feat2-title"><span class="feat2-num">04</span>Real-Time Dashboard</div><div class="feat2-text">Live summary cards — total transactions, blocked, flagged, approval rate — computed directly from stored data, not hardcoded. Example output: <b>137 Total · 47 Blocked · 27 Flagged · 46% Approval Rate</b>.</div></div>
+      </div>
+    </div>
+
+    <div class="case-section">
+      <div class="case-section-num">04</div>
+      <h2 class="case-section-title">Engineering Challenges &amp; Solutions</h2>
+      <div class="challenge-card">
+        <span class="challenge-tag">Bug</span>
+        <div class="challenge-title">Every transaction disappeared on server restart</div>
+        <div class="challenge-text">Early on, all transaction data lived only in the server's temporary memory — restarting the backend wiped every transaction ever created. Unacceptable for anything claiming to detect and track fraud. Fixed by connecting to a real <b>PostgreSQL</b> database via Spring's JPA — every transaction's amount, payee, risk score, decision, device fingerprint, and timestamp is now permanently saved.</div>
+      </div>
+      <div class="limits-box">
+        <div class="limits-label">Stated Honestly — Limitations</div>
+        <ul class="limits-list">
+          <li>No authentication yet — anyone with the API address can currently use it</li>
+          <li>Velocity tracking only works correctly on a single running server (in-memory, not yet Redis-backed)</li>
+          <li>Device fingerprinting relies on browser-reported info, which a determined attacker could fake — one honest layer of protection, not a complete solution</li>
+          <li>Risk rules are fixed thresholds I chose by hand, not values learned from real data</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="case-section">
+      <div class="case-section-num">05</div>
+      <h2 class="case-section-title">Key Results &amp; Next Steps</h2>
+      <div class="roadmap-list">
+        <div class="roadmap-item"><span class="roadmap-num">1</span>Scam-intent detection — ask the user why they're paying, check against known scam-language patterns</div>
+        <div class="roadmap-item"><span class="roadmap-num">2</span>Move velocity tracking to Redis so it works correctly across multiple servers</div>
+        <div class="roadmap-item"><span class="roadmap-num">3</span>Beneficiary verification &amp; graph-based mule-account detection</div>
+        <div class="roadmap-item"><span class="roadmap-num">4</span>ML risk scoring <i>alongside</i> the explainable rules — not replacing them</div>
+        <div class="roadmap-item"><span class="roadmap-num">5</span>Authentication + Docker deployment — turning this from a local demo into something real users could use</div>
+      </div>
+      <div class="case-pills">
+        <span class="case-pill">Java</span><span class="case-pill">Spring Boot</span><span class="case-pill">React (Vite)</span>
+        <span class="case-pill">PostgreSQL</span><span class="case-pill">Maven</span><span class="case-pill">REST APIs</span>
+      </div>
+      <div class="case-links">
+        <a href="https://github.com/priya-codesdaily/sentinelpay-web" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Frontend ↗</a>
+        <a href="https://github.com/priya-codesdaily/sentinelpay-backend" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Backend ↗</a>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -735,212 +811,122 @@ Profit</div>
    HELPERS
 =============================================================== */
 function fb(name){ return `<span class="ph-fallback">${name}</span>`; }
-function handleImgErr(imgEl){
-  const span = document.createElement('span');
-  span.className = 'ph-fallback';
-  span.textContent = imgEl.getAttribute('data-fb') || '';
-  imgEl.replaceWith(span);
-}
 
 /* ============================================================
-   WORLD NAVIGATION
+   MOBILE NAV
 =============================================================== */
-const worldColorMode = {
-  home:'light', work:'dark', agropredict:'light', repshield:'dark', sentinelpay:'light',
-  journey:'light', lab:'dark', about:'dark', proof:'light', contact:'light'
-};
-function goTo(id){
-  document.querySelectorAll('.world').forEach(w => w.classList.remove('active'));
-  const target = document.getElementById('world-' + id);
-  if(target) target.classList.add('active');
-  const mode = worldColorMode[id] || 'light';
-  document.getElementById('topCorner').className = 'top-corner on-' + mode;
-  document.getElementById('menuToggle').className = 'menu-toggle on-' + mode;
-  document.getElementById('radialOverlay').classList.remove('open');
-  target.scrollTop = 0;
-}
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open);
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+/* ============================================================
+   SCROLL REVEAL
+=============================================================== */
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* ============================================================
+   PROJECT CARDS
+=============================================================== */
+const projects = [
+  { id:'agropredict', emoji:'🌾', name:'AgroPredict', tagline:'Farmer price intelligence — helping smallholder farmers decide where and when to sell.', stack:['Flutter','Dart','AGMARKNET API'], gh:'https://github.com/priya-codesdaily/agropredict' },
+  { id:'repshield', emoji:'🛡', name:'REPSHIELD', tagline:'Real-time personal safety app — silent SOS, forensic evidence, and a system that notices silence.', stack:['Flutter','Sensors Plus','SHA-256'], gh:'https://github.com/priya-codesdaily/REPSHIELD' },
+  { id:'sentinelpay', emoji:'💳', name:'SentinelPay', tagline:'Real-time payment fraud detection with fully explainable, auditable decisions.', stack:['Java','Spring Boot','React'], gh:'https://github.com/priya-codesdaily/sentinelpay-web' }
+];
+const projGrid = document.getElementById('projGrid');
+projects.forEach((p,i) => {
+  const card = document.createElement('div');
+  card.className = 'proj-card';
+  card.innerHTML = `
+    <div class="proj-card-top">
+      <div class="proj-num">0${i+1}</div>
+      <div class="proj-emoji">${p.emoji}</div>
+      <div class="proj-name">${p.name}</div>
+      <div class="proj-tagline">${p.tagline}</div>
+      <div class="proj-stack-row">${p.stack.map(s=>`<span class="proj-stack-pill">${s}</span>`).join('')}</div>
+    </div>
+    <div class="proj-card-bottom">
+      <button class="proj-case-link" data-open="${p.id}">Read Full Case Study ↗</button>
+      <a href="${p.gh}" target="_blank" rel="noopener" class="proj-gh-link">GitHub</a>
+    </div>
+  `;
+  projGrid.appendChild(card);
+});
+
+/* ============================================================
+   CASE STUDY OPEN / CLOSE
+=============================================================== */
 document.addEventListener('click', e => {
-  const g = e.target.closest('[data-goto]');
-  if(g){ e.preventDefault(); goTo(g.getAttribute('data-goto')); }
+  const openBtn = e.target.closest('[data-open]');
+  if(openBtn){
+    const id = openBtn.getAttribute('data-open');
+    const view = document.getElementById('case-' + id);
+    if(view){ view.classList.add('open'); document.body.classList.add('case-open'); view.scrollTop = 0; }
+  }
+  const closeBtn = e.target.closest('[data-close]');
+  if(closeBtn){
+    const view = closeBtn.closest('.case-view');
+    if(view){ view.classList.remove('open'); document.body.classList.remove('case-open'); }
+  }
 });
-
-/* ============================================================
-   ENTRY → BOOT
-=============================================================== */
-document.getElementById('enterBtn').addEventListener('click', () => {
-  document.body.classList.add('booted');
-  goTo('home');
-});
-document.getElementById('topCorner').addEventListener('click', e => { e.preventDefault(); goTo('home'); });
-
-/* ============================================================
-   RADIAL MENU
-=============================================================== */
-const radialOverlay = document.getElementById('radialOverlay');
-document.getElementById('menuToggle').addEventListener('click', () => radialOverlay.classList.add('open'));
-document.getElementById('radialClose').addEventListener('click', () => radialOverlay.classList.remove('open'));
-radialOverlay.addEventListener('click', e => { if(e.target === radialOverlay) radialOverlay.classList.remove('open'); });
-document.addEventListener('keydown', e => { if(e.key === 'Escape') radialOverlay.classList.remove('open'); });
-/* add contact + about into radial grid programmatically since layout above is partial */
-const radialGrid = document.querySelector('.radial-grid');
-const contactBtn = document.createElement('button');
-contactBtn.className = 'radial-item';
-contactBtn.setAttribute('data-goto','contact');
-contactBtn.textContent = 'Contact';
-radialGrid.appendChild(contactBtn);
-
-/* ============================================================
-   AGROPREDICT STAGE SWITCHER
-=============================================================== */
-document.querySelectorAll('#agroStageBar .stage-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('#agroStageBar .stage-btn').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on');
-    const stage = btn.getAttribute('data-stage');
-    document.querySelectorAll('#world-agropredict .stage-panel').forEach(p => p.classList.remove('active'));
-    document.querySelector(`#world-agropredict [data-panel="${stage}"]`).classList.add('active');
-  });
-});
-document.getElementById('agroYtBtn').addEventListener('click', () => {
-  document.getElementById('agroYtSlot').innerHTML = `<div style="border-radius:8px; overflow:hidden; aspect-ratio:16/9;"><iframe style="width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/2PWweDEcCpc?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen title="AgroPredict Documentary"></iframe></div>`;
-});
-document.getElementById('sentYtBtn').addEventListener('click', () => {
-  document.getElementById('sentYtSlot').innerHTML = `<div style="border-radius:8px; overflow:hidden; aspect-ratio:16/9;"><iframe style="width:100%;height:100%;border:0;" src="https://www.youtube.com/embed/pU54R6ApH4U?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen title="SentinelPay Demo"></iframe></div>`;
-});
-
-/* ============================================================
-   REPSHIELD — spread the stack
-=============================================================== */
-let repSpread = false;
-document.getElementById('repSpreadBtn').addEventListener('click', () => {
-  repSpread = !repSpread;
-  const items = document.querySelectorAll('#repDeck .stack-item');
-  const chain = document.getElementById('repChain');
-  if(repSpread){
-    items.forEach((it,i) => { it.style.transform = `translateX(${(i-2.5)*95}px) rotate(0deg) translateY(-6px)`; });
-    chain.style.opacity = '1'; chain.style.maxHeight = '200px';
-    document.getElementById('repSpreadBtn').textContent = 'Stack the panels';
-  } else {
-    const rot = [-8,-4,0,4,8,12], tx = [-90,-45,0,45,90,135];
-    items.forEach((it,i) => { it.style.transform = `rotate(${rot[i]}deg) translateX(${tx[i]}px)`; });
-    chain.style.opacity = '0'; chain.style.maxHeight = '0';
-    document.getElementById('repSpreadBtn').textContent = 'Spread the panels';
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    document.querySelectorAll('.case-view.open').forEach(v => v.classList.remove('open'));
+    document.body.classList.remove('case-open');
   }
 });
 
 /* ============================================================
-   SENTINELPAY — transaction → pipeline
+   COPY EMAIL
 =============================================================== */
-document.getElementById('txnCard').addEventListener('click', () => {
-  document.getElementById('pipelineRow').classList.toggle('active');
-});
-
-/* ============================================================
-   JOURNEY — drag scroll + node detail
-=============================================================== */
-const jDrag = document.getElementById('journeyDrag');
-let isDown = false, startX, scrollLeft;
-jDrag.addEventListener('mousedown', e => { isDown = true; jDrag.classList.add('dragging'); startX = e.pageX - jDrag.offsetLeft; scrollLeft = jDrag.scrollLeft; });
-document.addEventListener('mouseup', () => { isDown = false; jDrag.classList.remove('dragging'); });
-jDrag.addEventListener('mousemove', e => {
-  if(!isDown) return;
-  e.preventDefault();
-  const x = e.pageX - jDrag.offsetLeft;
-  jDrag.scrollLeft = scrollLeft - (x - startX) * 1.4;
-});
-document.querySelectorAll('.jn-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const key = btn.getAttribute('data-jd');
-    document.querySelectorAll('.journey-detail').forEach(d => d.classList.remove('active'));
-    document.querySelector(`.journey-detail[data-jdp="${key}"]`).classList.add('active');
+document.getElementById('copyEmailBtn').addEventListener('click', function(){
+  navigator.clipboard.writeText('priyatech.logic@gmail.com').then(() => {
+    const btn = this;
+    const original = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = original; }, 1800);
   });
 });
 
 /* ============================================================
-   LAB — atlas / jagga detail toggle
+   SENTINELPAY LIVE FRAUD SIMULATOR
 =============================================================== */
-document.querySelectorAll('[data-lab]').forEach(card => {
-  card.addEventListener('click', () => {
-    const key = card.getAttribute('data-lab');
-    document.querySelectorAll('.lab-detail').forEach(d => d.classList.remove('active'));
-    document.querySelector(`.lab-detail[data-labp="${key}"]`).classList.add('active');
-  });
-});
-
-/* ============================================================
-   ABOUT — click-through sequence
-=============================================================== */
-const aboutLines = [
-  "I DIDN'T START WITH SOFTWARE.",
-  "I STARTED BY FIGURING THINGS OUT.",
-  "TEACHING TAUGHT ME TO SIMPLIFY.",
-  "FIELD RESEARCH TAUGHT ME TO LISTEN.",
-  "BUILDING TAUGHT ME TO TEST.",
-  "SOFTWARE GAVE ME A WAY TO TURN THAT INTO SOMETHING."
+const simSequence = [
+  { id:1, verdict:'approved', score:12 },
+  { id:2, verdict:'approved', score:18 },
+  { id:3, verdict:'approved', score:22 },
+  { id:4, verdict:'flagged', score:58 },
+  { id:5, verdict:'flagged', score:65 },
+  { id:6, verdict:'blocked', score:88 },
+  { id:7, verdict:'blocked', score:94 }
 ];
-let aboutIdx = 0;
-const aboutLineEl = document.getElementById('aboutLine');
-const aboutProgress = document.getElementById('aboutProgress');
-aboutLines.forEach((_, i) => {
-  const d = document.createElement('span');
-  d.className = 'about-dot' + (i === 0 ? ' on' : '');
-  aboutProgress.appendChild(d);
-});
-document.getElementById('aboutStage').addEventListener('click', () => {
-  aboutIdx++;
-  if(aboutIdx >= aboutLines.length){
-    document.getElementById('aboutStage').style.display = 'none';
-    document.getElementById('aboutFull').classList.add('active');
-    return;
-  }
-  aboutLineEl.textContent = aboutLines[aboutIdx];
-  document.querySelectorAll('.about-dot').forEach((d,i) => d.classList.toggle('on', i === aboutIdx));
-});
-
-/* ============================================================
-   PROOF — certificates + field research dots
-=============================================================== */
-const certs2 = [
-  { name:'TATA GenAI Powered Data Analytics', meta:'Forage · July 2026', file:'cert-tata-genai.jpg.pdf' },
-  { name:'Commonwealth Bank Software Engineering', meta:'Forage Virtual Experience · June 2026', file:'cert-commonwealth.jpg.pdf' },
-  { name:'AI Fundamentals Certificate', meta:'Amity University · 2026', file:'cert-ai-fundamentals.jpg.pdf' }
-];
-const certGrid2 = document.getElementById('certGrid2');
-certs2.forEach((c,i) => {
-  const card = document.createElement('button');
-  card.className = 'cert-card2';
-  card.innerHTML = `<div style="font-family:var(--mono); font-size:22px;">📄</div><div class="cert-card2-name">${c.name}</div><div class="cert-card2-view">${c.meta}<br>View PDF →</div>`;
-  card.addEventListener('click', () => {
-    window.open(c.file, '_blank', 'noopener');
+const simRunBtn = document.getElementById('simRunBtn');
+const simLog = document.getElementById('simLog');
+simRunBtn.addEventListener('click', () => {
+  simLog.innerHTML = '';
+  simRunBtn.disabled = true;
+  simRunBtn.textContent = 'Running...';
+  simSequence.forEach((tx, i) => {
+    setTimeout(() => {
+      const row = document.createElement('div');
+      row.className = 'sim-row';
+      const vClass = tx.verdict === 'approved' ? 'v-approved' : tx.verdict === 'flagged' ? 'v-flagged' : 'v-blocked';
+      row.innerHTML = `<span>Txn #${tx.id} · Score ${tx.score}</span><span class="verdict ${vClass}">${tx.verdict.toUpperCase()}</span>`;
+      simLog.appendChild(row);
+      requestAnimationFrame(() => row.classList.add('show'));
+      simLog.scrollTop = simLog.scrollHeight;
+      if(i === simSequence.length - 1){
+        simRunBtn.disabled = false;
+        simRunBtn.textContent = 'Run Again';
+      }
+    }, i * 450);
   });
-  certGrid2.appendChild(card);
-});
-document.getElementById('clbx2Close').addEventListener('click', () => document.getElementById('clbx2Overlay').classList.remove('open'));
-document.getElementById('clbx2Overlay').addEventListener('click', e => { if(e.target.id === 'clbx2Overlay') document.getElementById('clbx2Overlay').classList.remove('open'); });
-
-const fieldNotes = [
-  '"Which variety?" — became the crop variety selector.',
-  '"Padhne mein dikkat hota hai" — became Hindi voice output.',
-  '"Profit nahi hota" — became the transport profit calculator.',
-  '"Kitna kg mein?" — became the ₹/quintal ↔ ₹/kg toggle.',
-  'Farmers compare markets differently — became multi-mandi comparison.',
-  'Distance matters as much as price.',
-  'Trust in government data varies by region.',
-  'Voice matters more than any redesign.',
-  'Some farmers wait days for a better price.',
-  'Transport cost changes the whole decision.'
-];
-const frDots = document.getElementById('frDots');
-const frPositions = [[8,30],[20,65],[34,15],[46,55],[58,25],[70,60],[15,80],[80,40],[62,10],[38,85]];
-fieldNotes.forEach((note,i) => {
-  const [top,left] = frPositions[i % frPositions.length];
-  const d = document.createElement('button');
-  d.className = 'fr-dot';
-  d.style.top = top + '%'; d.style.left = left + '%';
-  d.addEventListener('click', () => {
-    document.getElementById('frNoteSlot').innerHTML = `<div class="fr-note active">${note}</div>`;
-  });
-  frDots.appendChild(d);
 });
 </script>
 
