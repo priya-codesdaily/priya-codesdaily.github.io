@@ -67,11 +67,12 @@
   .nav-links a:hover{color:var(--ink);}
   .nav-toggle{display:none; background:none; border:1px solid var(--line); border-radius:6px; padding:8px 10px;}
   .nav-toggle svg{width:18px; height:18px;}
+  .header-cta.mobile{display:none;}
   @media (max-width:820px){
     .nav-links{position:absolute; top:100%; left:0; right:0; background:#fff; flex-direction:column; align-items:flex-start; gap:0; border-bottom:1px solid var(--line); max-height:0; overflow:hidden; transition:max-height .3s var(--ease); box-shadow:0 12px 24px rgba(0,0,0,.06);}
     .nav-links.open{max-height:320px;}
     .nav-links a{display:block; padding:16px 20px; border-bottom:1px solid var(--line-soft); width:100%;}
-    .nav-links .btn{margin:14px 20px 20px;}
+    .nav-links .btn{margin:14px 20px 20px; display:inline-flex;}
     .nav-toggle{display:inline-flex; align-items:center; justify-content:center;}
     .header-cta.desktop{display:none;}
   }
@@ -203,7 +204,16 @@
   .shot-strip2{display:flex; gap:14px; overflow-x:auto; padding-bottom:12px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;}
   .shot-strip2::-webkit-scrollbar{height:6px;}
   .shot-strip2::-webkit-scrollbar-thumb{background:var(--line); border-radius:3px;}
-  .shot2{flex:0 0 auto; width:170px; aspect-ratio:9/16; border-radius:10px; overflow:hidden; background:var(--card); border:1px solid var(--line); scroll-snap-align:start;}
+  .shot2{flex:0 0 auto; width:170px; aspect-ratio:9/16; border-radius:10px; overflow:hidden; background:var(--card); border:1px solid var(--line); scroll-snap-align:start; cursor:zoom-in; transition:transform .2s var(--ease), box-shadow .2s var(--ease);}
+  .shot2:hover{transform:translateY(-3px); box-shadow:0 12px 24px rgba(17,24,39,.12);}
+
+  /* photo lightbox */
+  .photo-lightbox{position:fixed; inset:0; z-index:500; background:rgba(17,24,39,.92); display:flex; align-items:center; justify-content:center; padding:40px 24px; opacity:0; visibility:hidden; pointer-events:none; transition:opacity .3s var(--ease), visibility .3s var(--ease);}
+  .photo-lightbox.open{opacity:1; visibility:visible; pointer-events:auto;}
+  .photo-lightbox-img{max-width:min(90vw,900px); max-height:86vh; border-radius:10px; box-shadow:0 30px 70px rgba(0,0,0,.5); transform:scale(.94); transition:transform .3s var(--ease);}
+  .photo-lightbox.open .photo-lightbox-img{transform:scale(1);}
+  .photo-lightbox-close{position:fixed; top:24px; right:28px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.25); color:#fff; border-radius:50%; width:42px; height:42px; display:flex; align-items:center; justify-content:center; font-size:18px; transition:background .2s var(--ease);}
+  .photo-lightbox-close:hover{background:rgba(255,255,255,.2);}
   .shot2.wide{width:280px; aspect-ratio:16/9;}
   .shot2 img{width:100%; height:100%; object-fit:cover;}
   .ph-fallback{font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); text-align:center; padding:10px; display:block;}
@@ -271,7 +281,7 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#credentials">Credentials</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="https://github.com/priya-codesdaily/priya-codesdaily/raw/main/Anshu_Priya_Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Download Resume</a></li>
+      <li><a href="https://github.com/priya-codesdaily/priya-codesdaily/raw/main/Anshu_Priya_Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm header-cta mobile">Download Resume</a></li>
     </ul>
     <a href="https://github.com/priya-codesdaily/priya-codesdaily/raw/main/Anshu_Priya_Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm header-cta desktop">Download Resume</a>
   </div>
@@ -515,8 +525,11 @@
       <div class="shot-strip2">
         <div class="shot2"><img src="farmer1.jpg.jpeg" alt="Field research, Jharkhand" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer1.jpg.jpeg</span>'"></div>
         <div class="shot2"><img src="farmer2.jpg.jpeg" alt="Field research, Jharkhand" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer2.jpg.jpeg</span>'"></div>
+        <div class="shot2"><img src="farmer3.jpg.jpeg" alt="Field research, Jharkhand" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer3.jpg.jpeg</span>'"></div>
+        <div class="shot2"><img src="farmer4.jpg.jpeg" alt="Field research, Jharkhand" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer4.jpg.jpeg</span>'"></div>
         <div class="shot2"><img src="farmer5.jpg.jpeg" alt="Field research, Odisha" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer5.jpg.jpeg</span>'"></div>
         <div class="shot2"><img src="farmer6.jpg.jpeg" alt="Field research, Odisha" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer6.jpg.jpeg</span>'"></div>
+        <div class="shot2"><img src="farmer7.jpg.jpeg" alt="Field research, Odisha" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>farmer7.jpg.jpeg</span>'"></div>
         <div class="shot2"><img src="father.jpeg" alt="My father in our farm" onerror="this.parentNode.innerHTML='<span class=&quot;ph-fallback&quot;>father.jpeg</span>'"></div>
       </div>
     </div>
@@ -806,6 +819,11 @@ return Scaffold(backgroundColor: Colors.black);
   </div>
 </div>
 
+<div class="photo-lightbox" id="photoLightbox">
+  <button class="photo-lightbox-close" id="photoLightboxClose" aria-label="Close">✕</button>
+  <img class="photo-lightbox-img" id="photoLightboxImg" src="" alt="">
+</div>
+
 <script>
 /* ============================================================
    HELPERS
@@ -881,6 +899,23 @@ document.addEventListener('keydown', e => {
     document.body.classList.remove('case-open');
   }
 });
+
+/* ============================================================
+   PHOTO LIGHTBOX — click any screenshot to see it enlarged
+=============================================================== */
+const photoLightbox = document.getElementById('photoLightbox');
+const photoLightboxImg = document.getElementById('photoLightboxImg');
+document.addEventListener('click', e => {
+  const shotImg = e.target.closest('.shot2 img');
+  if(shotImg){
+    photoLightboxImg.src = shotImg.src;
+    photoLightboxImg.alt = shotImg.alt;
+    photoLightbox.classList.add('open');
+  }
+});
+document.getElementById('photoLightboxClose').addEventListener('click', () => photoLightbox.classList.remove('open'));
+photoLightbox.addEventListener('click', e => { if(e.target === photoLightbox) photoLightbox.classList.remove('open'); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') photoLightbox.classList.remove('open'); });
 
 /* ============================================================
    COPY EMAIL
